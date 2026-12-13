@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Privacy Policy for the Word Games Android app: what data is collected, why, who it is shared with, and the choices you have.">
+<meta name="theme-color" content="#4A23A6">
+<meta name="color-scheme" content="light dark">
+<title>Privacy Policy · Word Games</title>
+<link rel="icon" id="favicon" href="data:,">
+<style>
+  /* ---------- Tokens (Word Games palette: Ui.kt + launcher art) ---------- */
+  :root {
+    --sky-1: #7B5CF0;
+    --sky-2: #5B34CC;
+    --sky-3: #4A23A6;
+    --night: #22085C;
+    --card: #FFF8E8;
+    --card-2: #FFEFCC;
+    --card-lip: #D9A85C;
+    --ink: #3A2161;
+    --muted: #6B5488;
+    --line: #F0DCB0;
+    --link: #5B2FD0;
+    --hud: rgba(34, 8, 92, .72);
+
+    --tile: #FFF4DC;   --tile-lip: #D6A96A;   --tile-ink: #6B3F1D;
+    --gold: #FFD23F;   --gold-lip: #D99500;   --gold-ink: #5A3300;
+
+    --green: #3BD16F;  --green-d: #1C8F45;
+    --orange: #FF9A2E; --orange-d: #B85C0A;
+    --pink: #FF5FA2;   --pink-d: #B52A6B;
+    --aqua: #2EC4F0;   --aqua-d: #1478A8;
+    --lilac: #7A4BE6;  --lilac-d: #4A23A6;
+    --amber: #FFB020;  --amber-d: #B86E00;
+    --cherry: #FF4D6D; --cherry-d: #B8213F;
+
+    --radius: 24px;
+    --font-display: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Varela Round", "Nunito", system-ui, sans-serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --sky-1: #4A2AB8; --sky-2: #34178A; --sky-3: #250E68; --night: #12042F;
+      --card: #2A1563; --card-2: #351D78; --card-lip: #12052E;
+      --ink: #F4EEFF; --muted: #C9BAF0; --line: #4B2F98; --link: #D2C0FF;
+      --hud: rgba(14, 4, 40, .78);
+    }
+  }
+  :root[data-theme="dark"] {
+    --sky-1: #4A2AB8; --sky-2: #34178A; --sky-3: #250E68; --night: #12042F;
+    --card: #2A1563; --card-2: #351D78; --card-lip: #12052E;
+    --ink: #F4EEFF; --muted: #C9BAF0; --line: #4B2F98; --link: #D2C0FF;
+    --hud: rgba(14, 4, 40, .78);
+  }
+
+  /* ---------- Base ---------- */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: var(--night); color: var(--ink);
+    font: 17px/1.65 var(--font-body);
+    overflow-x: hidden;
+  }
+  a { color: var(--link); font-weight: 700; text-underline-offset: 3px; }
+  code {
+    font: 600 .88em/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px;
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+  .ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ic.fill { fill: currentColor; stroke: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 10px; }
+
+  /* ---------- Letter tiles ---------- */
+  .tile-l {
+    --s: 48px;
+    position: relative; display: inline-grid; place-items: center;
+    width: var(--s); height: var(--s); border-radius: calc(var(--s) * .2);
+    background: linear-gradient(180deg, #FFFDF5 0%, var(--tile) 55%, #F6E2B8 100%);
+    color: var(--tile-ink);
+    font: 700 calc(var(--s) * .58)/1 var(--font-display);
+    box-shadow: 0 calc(var(--s) * .1) 0 var(--tile-lip), 0 calc(var(--s) * .16) calc(var(--s) * .22) rgba(20, 0, 60, .3);
+    text-transform: uppercase; user-select: none;
+  }
+  .tile-l sub {
+    position: absolute; right: calc(var(--s) * .1); bottom: calc(var(--s) * .06);
+    font: 700 calc(var(--s) * .2)/1 var(--font-body); opacity: .7;
+  }
+  .tile-l.gold {
+    background: linear-gradient(180deg, #FFF2A8 0%, var(--gold) 55%, #F5B800 100%);
+    color: var(--gold-ink); box-shadow: 0 calc(var(--s) * .1) 0 var(--gold-lip), 0 0 calc(var(--s) * .5) rgba(255, 210, 63, .55);
+  }
+  .tile-l.empty {
+    background: rgba(255,255,255,.12); color: transparent;
+    box-shadow: inset 0 calc(var(--s) * .06) 0 rgba(0,0,0,.2);
+  }
+
+  /* ---------- Fixed background ---------- */
+  .world {
+    position: fixed; inset: 0; z-index: -1; overflow: hidden;
+    background:
+      radial-gradient(110% 60% at 50% 0%, var(--sky-1) 0%, transparent 65%),
+      linear-gradient(180deg, var(--sky-2) 0%, var(--sky-3) 50%, var(--night) 100%);
+  }
+  .world .tile-l { position: absolute; opacity: .22; animation: drift var(--dur, 12s) ease-in-out var(--delay, 0s) infinite; }
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) rotate(var(--r0, 0deg)); }
+    50% { transform: translateY(-30px) rotate(calc(var(--r0, 0deg) + 14deg)); }
+  }
+
+  /* ---------- HUD ---------- */
+  .hud {
+    position: sticky; top: 0; z-index: 30; color: #fff;
+    background: var(--hud);
+    backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+  }
+  .hud-inner { max-width: 1000px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .hud-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; min-width: 0; margin-right: auto; }
+  .hud-brand img { width: 40px; height: 40px; border-radius: 12px; box-shadow: 0 3px 0 var(--gold-lip), 0 0 0 2px var(--gold); }
+  .hud-brand b { font: 700 18px/1.1 var(--font-display); white-space: nowrap; }
+  .hud-brand small { display: block; font: 700 11.5px/1.2 var(--font-body); color: rgba(255,255,255,.72); letter-spacing: .06em; text-transform: uppercase; }
+  .slots { display: flex; align-items: center; gap: 3px; }
+  .slots .gap { width: 8px; }
+  .slots .tile-l { --s: 22px; }
+  .slots .tile-l.pop { animation: pop .5s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes pop { 0% { transform: scale(.4) rotate(-20deg); } 100% { transform: none; } }
+  .hud-actions { display: flex; gap: 8px; }
+  .bar { height: 5px; background: rgba(0,0,0,.3); }
+  .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--orange)); border-radius: 0 5px 5px 0; transition: width .15s linear; }
+
+  /* ---------- Candy buttons ---------- */
+  .candy {
+    --face: var(--lilac); --base: var(--lilac-d);
+    appearance: none; border: 0; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: 700 17px/1 var(--font-display); color: #fff;
+    padding: 13px 22px 15px; border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,0) 55%), var(--face);
+    box-shadow: 0 5px 0 var(--base), 0 9px 16px rgba(0,0,0,.22);
+    text-shadow: 0 1.5px 0 rgba(0,0,0,.22);
+    transition: transform .08s ease, box-shadow .08s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .candy:hover { filter: brightness(1.06); }
+  .candy:active { transform: translateY(4px) scale(.98); box-shadow: 0 1px 0 var(--base), 0 3px 6px rgba(0,0,0,.2); }
+  .candy.sm { font-size: 15px; padding: 9px 13px 11px; border-radius: 14px; box-shadow: 0 4px 0 var(--base); }
+  .candy.sm:active { box-shadow: 0 1px 0 var(--base); transform: translateY(3px); }
+  .candy.icon-only { padding: 9px; }
+  .c-green  { --face: var(--green);  --base: var(--green-d); }
+  .c-orange { --face: var(--orange); --base: var(--orange-d); }
+  .c-pink   { --face: var(--pink);   --base: var(--pink-d); }
+  .c-aqua   { --face: var(--aqua);   --base: var(--aqua-d); }
+  .c-lilac  { --face: var(--lilac);  --base: var(--lilac-d); }
+  .c-amber  { --face: var(--amber);  --base: var(--amber-d); }
+  .c-cherry { --face: var(--cherry); --base: var(--cherry-d); }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; text-align: center; color: #fff; padding: 52px 16px 64px; }
+  .hero::before {
+    content: ""; position: absolute; left: 50%; top: 200px; width: 220vmax; height: 220vmax;
+    transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.09) 0deg 9deg, rgba(255,255,255,0) 9deg 18deg);
+    -webkit-mask: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 18%, transparent 42%);
+            mask: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 18%, transparent 42%);
+    animation: spin 140s linear infinite; pointer-events: none;
+  }
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  .hero > * { position: relative; }
+  .logo-ring {
+    width: 156px; height: 156px; margin: 0 auto 20px; border-radius: 36px; padding: 6px;
+    background: linear-gradient(180deg, #FFF2A8, var(--gold) 50%, var(--gold-lip));
+    box-shadow: 0 8px 0 #9A5F00, 0 0 0 10px rgba(255,255,255,.08), 0 0 60px 10px rgba(160, 120, 255, .5);
+    animation: bob 3.8s ease-in-out infinite;
+  }
+  .logo-ring img { width: 100%; height: 100%; border-radius: 30px; display: block; }
+  @keyframes bob { 50% { transform: translateY(-10px) rotate(-2deg); } }
+  .ribbon {
+    display: inline-block; margin-bottom: 18px;
+    font: 700 14px/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase;
+    color: #fff; background: var(--pink); padding: 9px 18px 10px; border-radius: 999px; box-shadow: 0 4px 0 var(--pink-d);
+  }
+  .title-tiles { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .title-tiles .row { display: flex; gap: 8px; justify-content: center; }
+  .title-tiles .tile-l { --s: clamp(38px, 10.5vw, 72px); animation: deal .6s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: calc(var(--i) * 60ms); }
+  .title-tiles .row:nth-child(2) .tile-l { animation-delay: calc(var(--i) * 60ms + 420ms); }
+  @keyframes deal { 0% { transform: translateY(-40px) rotate(-25deg) scale(.5); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .tagline { max-width: 580px; margin: 26px auto 26px; font-size: 19px; line-height: 1.5; color: rgba(255,255,255,.93); font-weight: 600; }
+  .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .meta-line { margin-top: 22px; font-size: 14px; color: rgba(255,255,255,.78); }
+  .meta-line code { background: rgba(0,0,0,.25); border-color: rgba(255,255,255,.15); color: #fff; }
+
+  /* ---------- Containers ---------- */
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+  .section-label { display: flex; align-items: center; gap: 12px; color: #fff; font: 700 22px/1.2 var(--font-display); margin: 0 0 18px; }
+  .section-label::after { content: ""; flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.18); }
+
+  /* ---------- Quick facts ---------- */
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 56px; }
+  .fact {
+    color: #fff; border-radius: 22px; padding: 18px 16px 20px;
+    background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 45%), var(--face);
+    box-shadow: 0 6px 0 var(--base), 0 14px 24px rgba(0,0,0,.2);
+    transition: transform .15s ease;
+  }
+  .fact:hover { transform: translateY(-4px) rotate(-1deg); }
+  .fact .badge { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 12px; background: rgba(255,255,255,.25); box-shadow: inset 0 -3px 0 rgba(0,0,0,.12); }
+  .fact .badge .ic { width: 26px; height: 26px; stroke-width: 2.4; }
+  .fact h3 { margin: 0 0 4px; font-size: 19px; text-shadow: 0 1.5px 0 rgba(0,0,0,.2); }
+  .fact p { margin: 0; font-size: 14.5px; line-height: 1.45; font-weight: 600; color: rgba(255,255,255,.96); }
+
+  /* ---------- Sections (board path) ---------- */
+  .board { position: relative; counter-reset: sec; padding-left: 86px; }
+  .board::before {
+    content: ""; position: absolute; left: 33px; top: 24px; bottom: 24px; width: 8px; border-radius: 8px;
+    background: repeating-linear-gradient(180deg, rgba(255,255,255,.5) 0 14px, rgba(255,255,255,0) 14px 26px);
+  }
+  .sec { position: relative; counter-increment: sec; margin-bottom: 28px; scroll-margin-top: 100px; }
+  .node { position: absolute; left: -86px; top: 16px; perspective: 400px; }
+  .node .tile-l { --s: 72px; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+  .node .tile-l::before { content: counter(sec); }
+  .node .tile-l .letter { display: none; }
+  .sec.read .node .tile-l { transform: rotateY(360deg); }
+  .sec.read .node .tile-l::before { content: none; }
+  .sec.read .node .tile-l .letter { display: inline; }
+  .sec.read .node .tile-l { background: linear-gradient(180deg, #FFF2A8 0%, var(--gold) 55%, #F5B800 100%); color: var(--gold-ink); box-shadow: 0 7px 0 var(--gold-lip), 0 0 28px rgba(255, 210, 63, .6); }
+
+  .card {
+    background: var(--card); color: var(--ink);
+    border-radius: var(--radius); padding: 26px 28px 28px;
+    box-shadow: 0 8px 0 var(--card-lip), 0 18px 40px rgba(10, 0, 60, .28);
+  }
+  .card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .badge-tile {
+    width: 52px; height: 52px; border-radius: 16px; flex: none; display: grid; place-items: center; color: #fff;
+    background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 55%), var(--face, var(--lilac));
+    box-shadow: 0 4px 0 var(--base, var(--lilac-d));
+  }
+  .badge-tile .ic { width: 28px; height: 28px; stroke-width: 2.3; }
+  .eyebrow { margin: 0; font: 700 13px/1.2 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow::before { content: "Clue " counter(sec) " · "; }
+  .card h2 { margin: 2px 0 0; font-size: clamp(22px, 4.5vw, 27px); line-height: 1.2; }
+  .card h3 { margin: 22px 0 8px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+  .card h3 .dot { width: 14px; height: 14px; border-radius: 4px; background: var(--face, var(--lilac)); box-shadow: 0 2px 0 var(--base, var(--lilac-d)); }
+  .card p { margin: 0 0 12px; }
+  .card > :last-child { margin-bottom: 0; }
+
+  ul.blocks { list-style: none; margin: 0 0 12px; padding: 0; }
+  ul.blocks li { position: relative; padding-left: 28px; margin-bottom: 9px; }
+  ul.blocks li::before {
+    content: ""; position: absolute; left: 2px; top: .45em; width: 13px; height: 13px; border-radius: 4px;
+    background: var(--tile); box-shadow: 0 2.5px 0 var(--tile-lip), inset 0 0 0 1px rgba(107,63,29,.15);
+    transform: rotate(8deg);
+  }
+  ul.blocks li:nth-child(even)::before { background: var(--gold); box-shadow: 0 2.5px 0 var(--gold-lip); transform: rotate(-6deg); }
+
+  .tip {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--card-2); border: 2px dashed var(--line); border-radius: 16px;
+    padding: 14px 16px; margin: 14px 0 0; font-size: 15.5px;
+  }
+  .tip .ic { color: var(--green-d); margin-top: 2px; }
+  :root[data-theme="dark"] .tip .ic { color: var(--green); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tip .ic { color: var(--green); } }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+  .chip { font: 700 14px/1 var(--font-display); padding: 8px 12px 9px; border-radius: 999px; background: var(--card-2); border: 2px solid var(--line); color: var(--muted); }
+  .chip.no { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--cherry); }
+
+  /* Third parties */
+  .party { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 6px 0 12px; }
+  .member { display: flex; gap: 12px; align-items: flex-start; background: var(--card-2); border-radius: 18px; padding: 14px; border: 2px solid var(--line); }
+  .member .badge-tile { width: 40px; height: 40px; border-radius: 12px; }
+  .member .badge-tile .ic { width: 21px; height: 21px; }
+  .member b { display: block; font: 700 16px/1.25 var(--font-display); }
+  .member span { display: block; font-size: 14.5px; line-height: 1.45; color: var(--muted); margin: 2px 0 4px; }
+  .member a { font-size: 14px; }
+
+  /* Steps */
+  .steps { list-style: none; margin: 8px 0 14px; padding: 0; display: grid; gap: 12px; counter-reset: step; }
+  .steps li { counter-increment: step; position: relative; background: var(--card-2); border-radius: 18px; padding: 14px 16px 14px 64px; border: 2px solid var(--line); }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 14px; top: 12px;
+    width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+    font: 700 19px/1 var(--font-display); color: var(--tile-ink);
+    background: linear-gradient(180deg, #FFFDF5, var(--tile)); box-shadow: 0 4px 0 var(--tile-lip);
+  }
+  .steps b { font-family: var(--font-display); }
+
+  /* Rights */
+  .inventory { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0; }
+  .slot { background: var(--card-2); border: 2px solid var(--line); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .slot .badge-tile { width: 40px; height: 40px; border-radius: 12px; }
+  .slot .badge-tile .ic { width: 22px; height: 22px; }
+  .slot b { font: 700 16px/1.2 var(--font-display); }
+  .slot span { font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+
+  .quest {
+    margin-top: 20px; border-radius: 20px; padding: 20px; color: #fff;
+    background: radial-gradient(120% 120% at 100% 0%, rgba(255,255,255,.18), transparent 50%), linear-gradient(135deg, var(--lilac), #3A1690);
+    box-shadow: 0 6px 0 #2A0C70;
+  }
+  .quest h3 { margin: 0 0 8px; color: #fff; }
+  .quest p { margin: 0 0 10px; color: rgba(255,255,255,.95); }
+  .quest a { color: #FFE27A; }
+  .quest ol { margin: 0 0 14px; padding-left: 22px; }
+  .quest li { margin-bottom: 6px; }
+  .quest code { background: rgba(0,0,0,.25); border-color: rgba(255,255,255,.2); color: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Finale */
+  .finale {
+    margin: 12px 0 0; text-align: center; color: #fff; border-radius: 28px; padding: 34px 20px 36px;
+    background: radial-gradient(90% 80% at 50% 0%, rgba(255,255,255,.16), transparent 60%), linear-gradient(180deg, rgba(0,0,0,.16), rgba(0,0,0,.32));
+    border: 2px solid rgba(255,255,255,.14);
+  }
+  .finale .phrase { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 22px; margin-bottom: 18px; }
+  .finale .phrase .word { display: flex; gap: 5px; }
+  .finale .phrase .tile-l { --s: clamp(30px, 6.5vw, 46px); }
+  .finale .phrase .tile-l.lit { animation: pop .55s cubic-bezier(.3, 1.6, .5, 1); }
+  .finale h2 { margin: 0 0 6px; font-size: clamp(28px, 7vw, 40px); color: #FFE27A; text-shadow: 0 3px 0 #B86E00, 0 6px 14px rgba(0,0,0,.3); }
+  .finale p { margin: 0 auto 20px; max-width: 460px; color: rgba(255,255,255,.9); font-weight: 600; }
+
+  footer { text-align: center; color: rgba(255,255,255,.72); font-size: 14px; padding: 40px 16px 56px; }
+
+  #toTop { position: fixed; right: 16px; bottom: 18px; z-index: 25; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  #toTop.show { opacity: 1; pointer-events: auto; }
+
+  /* Section picker */
+  dialog#picker {
+    border: 0; padding: 0; border-radius: 28px; width: min(580px, calc(100vw - 32px)); max-height: calc(100vh - 48px);
+    background: linear-gradient(180deg, var(--sky-2), var(--night)); color: #fff;
+    box-shadow: 0 10px 0 rgba(0,0,0,.35), 0 30px 80px rgba(0,0,0,.5);
+  }
+  dialog#picker::backdrop { background: rgba(8, 2, 30, .6); backdrop-filter: blur(3px); }
+  .dlg-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 6px 22px; }
+  .dlg-head h2 { margin: 0; font-size: 26px; color: #FFE27A; text-shadow: 0 3px 0 #B86E00; }
+  .pick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 12px; padding: 14px 18px 24px; }
+  .pick {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px 12px;
+    text-decoration: none; color: #fff; border-radius: 16px; background: rgba(255,255,255,.08);
+    border: 2px solid rgba(255,255,255,.1); transition: background .15s ease;
+  }
+  .pick:hover { background: rgba(255,255,255,.16); }
+  .pick .tile-l { --s: 40px; }
+  .pick .t { font: 700 13px/1.2 var(--font-body); text-align: center; }
+
+  .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+  .confetti i { position: absolute; top: -40px; animation: fall var(--t, 3s) cubic-bezier(.25, .6, .4, 1) forwards; }
+  .confetti .tile-l { --s: 22px; }
+  @keyframes fall { to { transform: translate(var(--dx, 0), 112vh) rotate(var(--rot, 540deg)); } }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 880px) {
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .party { grid-template-columns: repeat(2, 1fr); }
+    .inventory { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .slots { order: 3; width: 100%; justify-content: center; padding-bottom: 2px; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .hero { padding: 38px 14px 54px; }
+    .logo-ring { width: 128px; height: 128px; border-radius: 30px; }
+    .logo-ring img { border-radius: 24px; }
+    .title-tiles .row { gap: 5px; }
+    .tagline { font-size: 17px; }
+    .board { padding-left: 0; }
+    .board::before { display: none; }
+    .sec { margin-bottom: 42px; }
+    .node { left: auto; right: 14px; top: -22px; z-index: 1; }
+    .node .tile-l { --s: 52px; }
+    .card { padding: 22px 18px; }
+    .card-head { padding-right: 56px; }
+    .party { grid-template-columns: 1fr; }
+    .steps li { padding-left: 60px; }
+    .pick-grid { grid-template-columns: repeat(2, 1fr); }
+    .hud-brand small { display: none; }
+  }
+  @media (max-width: 420px) {
+    .facts, .inventory { grid-template-columns: 1fr; }
+    .slots .tile-l { --s: 19px; }
+    .slots { gap: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media print {
+    .world, .hud, #toTop, .hero-actions, .finale, dialog, .confetti, .actions, .node { display: none !important; }
+    body { background: #fff; color: #000; }
+    .hero { color: #000; padding: 0 0 16px; }
+    .hero::before { display: none; }
+    .logo-ring { box-shadow: none; animation: none; width: 90px; height: 90px; }
+    .title-tiles .tile-l { --s: 30px; box-shadow: none; border: 1px solid #999; animation: none; }
+    .tagline, .meta-line { color: #000; }
+    .facts { display: none; }
+    .board { padding: 0; }
+    .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid-page; }
+    .quest { color: #000; background: none; border: 1px solid #ccc; box-shadow: none; }
+    .quest h3, .quest p, .quest a { color: #000; }
+    .section-label { color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3 1.1-6.4-4.7-4.6 6.5-.9z" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+    <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z"/><circle cx="9.5" cy="11" r=".9" fill="currentColor"/><circle cx="14.5" cy="11" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-ad" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19.5 6a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M18 6h2M4 12h3M12 12h8M4 18h11M20 18h0"/><circle cx="15.5" cy="6" r="2.2"/><circle cx="9.5" cy="12" r="2.2"/><circle cx="17.5" cy="18" r="2.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></symbol>
+    <symbol id="i-chest" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 13h18M5 9V7.5A3.5 3.5 0 0 1 8.5 4h7A3.5 3.5 0 0 1 19 7.5V9"/><rect x="10.3" y="11.5" width="3.4" height="3.4" rx=".8"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.8 0 4.5 2 4.5 5"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.3"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14.5 8.5l2 2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+    <symbol id="i-toggle" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="7" cy="12" r="2.6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 11v9M7 12H3M21 12h-4M7 17H4M20 17h-3M8 8L5 5M16 8l3-3M9.5 7a2.5 2.5 0 0 1 5 0"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M4 19.5h16"/></symbol>
+    <symbol id="i-noad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/><path d="M8 14.5l2.2-5.5 2.2 5.5M8.8 12.8h2.8"/></symbol>
+  </defs>
+</svg>
+
+<div class="world" id="world" aria-hidden="true"></div>
+
+<header class="hud">
+  <div class="hud-inner">
+    <a class="hud-brand" href="#top">
+      <img data-icon alt="">
+      <span><b>Privacy Policy</b><small data-config="appName">Word Games</small></span>
+    </a>
+    <div class="slots" id="slots" aria-hidden="true"></div>
+    <span class="sr-only" id="progressText" aria-live="polite"></span>
+    <div class="hud-actions">
+      <button class="candy sm icon-only c-orange" id="pickBtn" type="button" aria-label="All sections" title="All sections"><svg class="ic"><use href="#i-grid"/></svg></button>
+      <button class="candy sm icon-only c-aqua" id="themeBtn" type="button" aria-label="Switch light or dark theme" title="Theme"><svg class="ic"><use id="themeIcon" href="#i-moon"/></svg></button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+</header>
+
+<section class="hero" id="top">
+  <div class="logo-ring"><img data-icon id="heroIcon" alt="Word Games app icon" src="data:image/jpeg;base64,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"></div>
+  <div class="ribbon">Updated <span data-config="effectiveDate"></span></div>
+  <h1 class="title-tiles" aria-label="Privacy Policy">
+    <span class="row" aria-hidden="true" data-word="PRIVACY"></span>
+    <span class="row" aria-hidden="true" data-word="POLICY"></span>
+  </h1>
+  <p class="tagline">No riddles here. This is exactly what <span data-config="appName"></span> collects, why we need it, and how you stay in control.</p>
+  <div class="hero-actions">
+    <a class="candy c-green" href="#intro"><svg class="ic fill"><use href="#i-play"/></svg> Start reading</a>
+    <button class="candy c-orange" type="button" id="pickBtn2"><svg class="ic"><use href="#i-grid"/></svg> All sections</button>
+  </div>
+  <p class="meta-line">Applies to the <strong data-config="appName"></strong> Android app · <code data-config="packageName"></code></p>
+</section>
+
+<div class="wrap">
+  <h2 class="section-label">The short version</h2>
+  <div class="facts">
+    <div class="fact c-green">
+      <div class="badge"><svg class="ic"><use href="#i-ghost"/></svg></div>
+      <h3>No sign-up</h3>
+      <p>Play without giving us your name, email or phone number.</p>
+    </div>
+    <div class="fact c-aqua">
+      <div class="badge"><svg class="ic"><use href="#i-ad"/></svg></div>
+      <h3>Ads &amp; stats</h3>
+      <p>Google AdMob and Firebase receive device and usage data to show ads, fix crashes and improve the games.</p>
+    </div>
+    <div class="fact c-orange">
+      <div class="badge"><svg class="ic"><use href="#i-sliders"/></svg></div>
+      <h3>You choose</h3>
+      <p>Where the law requires it, we ask before showing personalized ads. You can change your choice in the App.</p>
+    </div>
+    <div class="fact c-pink">
+      <div class="badge"><svg class="ic"><use href="#i-shield"/></svg></div>
+      <h3>Never sold</h3>
+      <p>We don't sell your personal information to anyone for money.</p>
+    </div>
+  </div>
+
+  <h2 class="section-label">The full policy</h2>
+  <div class="board" id="board">
+
+    <section class="sec" id="intro" data-short="Who we are">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-lilac"><svg class="ic"><use href="#i-info"/></svg></span>
+          <div><p class="eyebrow">The basics</p><h2>Who we are</h2></div></div>
+        <p><span data-config="appName"></span> (the "App") is a collection of word puzzle games for Android: Word Scramble,
+          Word Connect, Word Search, Word Detective, Word Blocks, Word Match 3, Letter Slide and Word Bomb. It is published by
+          <strong data-config="developer"></strong> ("we", "us", "our").</p>
+        <p>This policy explains what information the App collects, how we use it, who we share it with and the choices you have.
+          It covers every game in the App, including games, game updates and extra level packs that the App downloads later.</p>
+        <p>By using the App you agree to this policy. If you don't agree, please don't use the App.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="collect" data-short="What we collect">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-aqua"><svg class="ic"><use href="#i-chest"/></svg></span>
+          <div><p class="eyebrow">Letter bag</p><h2>What we collect</h2></div></div>
+        <p>The App only asks Android for Internet and network-state access. It never asks for your:</p>
+        <div class="chips">
+          <span class="chip no">Name</span><span class="chip no">Email</span><span class="chip no">Phone number</span>
+          <span class="chip no">Contacts</span><span class="chip no">Photos</span><span class="chip no">GPS location</span>
+          <span class="chip no">Camera</span><span class="chip no">Microphone</span>
+        </div>
+
+        <h3 class="c-lilac"><span class="dot"></span>Sent to our servers</h3>
+        <ul class="blocks">
+          <li><strong>Anonymous player ID.</strong> On first launch the App creates an anonymous Firebase Authentication account.
+            This random ID isn't linked to your name or email. The <em>Profile</em> tab shows its first six characters as your ID.</li>
+          <li><strong>Game data.</strong> Your coin and gem balances; wallet history (coins and gems earned, spent or bought,
+            level rewards and daily bonus claims); and your progress in each game, such as levels completed, stars and best scores.</li>
+          <li><strong>Device record.</strong> A one-way hash (SHA-256) of your device's Android ID, your device model
+            (for example "Pixel 8"), the App version, and when the device was first and last seen. We store only the hash, never the
+            raw Android ID. We use it to restore your coins, gems and progress if you reinstall the App on the same device.</li>
+          <li><strong>Purchase records.</strong> The product you bought, the Google Play order ID, a hash of the purchase token
+            and its status (for example completed or refunded). We never receive your card or payment details.</li>
+        </ul>
+
+        <h3 class="c-aqua"><span class="dot"></span>Collected by Google services in the App</h3>
+        <ul class="blocks">
+          <li><strong>Device and app info</strong> such as device model, Android version, language, screen size, App version and an app instance ID.</li>
+          <li><strong>Advertising ID</strong>, Google's resettable advertising identifier, used by AdMob and, where allowed, by Google Analytics for Firebase.</li>
+          <li><strong>Gameplay and usage events</strong>, linked to your anonymous player ID: when you open the App, screens you
+            view, which games you open and for how long, levels started and finished (with score and stars), coins and gems earned
+            and spent, ads shown, rewarded videos completed, shop visits, and purchases.</li>
+          <li><strong>Crash and error reports</strong> (Firebase Crashlytics): what went wrong in the code, the device's state at
+            the time (such as model, Android version, free memory and storage), the screen or game you were on, the last few steps
+            in the App (screens, games and ads), and your anonymous player ID.</li>
+          <li><strong>IP address</strong>, which may be used to estimate your general region (country or city), for example to decide whether the ad consent form is needed.</li>
+          <li><strong>Integrity signals</strong> that confirm requests come from a genuine copy of the App on a genuine device (Firebase App Check with Google Play Integrity).</li>
+        </ul>
+
+        <h3 class="c-orange"><span class="dot"></span>Kept only on your device</h3>
+        <p>Game saves, settings, your ad consent choice, a local copy of your progress, coins and gems, and downloaded games and
+          level packs are kept in the App's private storage. They're deleted when you uninstall the App or clear its data. If
+          you've turned on Android backup, Android may include this App data in your Google account backup; Google handles that
+          backup under its own terms.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="use" data-short="How we use it">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-orange"><svg class="ic"><use href="#i-gear"/></svg></span>
+          <div><p class="eyebrow">How the game works</p><h2>How we use information</h2></div></div>
+        <ul class="blocks">
+          <li>To run the games and keep your coins, gems, purchases and progress in sync and safe from loss.</li>
+          <li>To restore your progress after you reinstall the App on the same device.</li>
+          <li>To verify and deliver in-app purchases, including Remove Ads, and to handle refunds.</li>
+          <li>To show ads, including rewarded videos you choose to watch for in-game rewards.</li>
+          <li>To deliver new games, game updates and extra level packs without an App update.</li>
+          <li>To find and fix crashes and bugs, and to understand which games and levels players enjoy so we can improve them.</li>
+          <li>To stop fraud, cheating and abuse, such as fake purchases or tampered copies of the App.</li>
+          <li>To change App settings, prices and rewards remotely (Firebase Remote Config).</li>
+          <li>To meet legal duties, such as tax and accounting rules for purchases.</li>
+        </ul>
+        <h3 class="c-green"><span class="dot"></span>Legal bases (EEA, UK and Switzerland)</h3>
+        <p>Where the GDPR or a similar law applies, we rely on <strong>performance of a contract</strong> to provide the games,
+          your game data and purchases; <strong>legitimate interests</strong> for analytics, crash reporting, security and fraud
+          prevention; <strong>your consent</strong> for personalized ads and the device storage they need; and
+          <strong>legal obligation</strong> where the law requires us to keep records.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="third-parties" data-short="Third-party services">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-pink"><svg class="ic"><use href="#i-users"/></svg></span>
+          <div><p class="eyebrow">Teammates</p><h2>Third-party services</h2></div></div>
+        <p>These Google services power parts of the App and handle data under their own privacy policies.
+          The games themselves load no other third-party code.</p>
+        <div class="party">
+          <div class="member"><span class="badge-tile c-aqua"><svg class="ic"><use href="#i-ad"/></svg></span><div>
+            <b>Google AdMob</b><span>Banner, interstitial, rewarded and app-open ads.</span>
+            <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">How Google uses ad data ↗</a></div></div>
+          <div class="member"><span class="badge-tile c-orange"><svg class="ic"><use href="#i-sliders"/></svg></span><div>
+            <b>User Messaging Platform</b><span>Shows the ad consent form and stores your choice.</span>
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy ↗</a></div></div>
+          <div class="member"><span class="badge-tile c-lilac"><svg class="ic"><use href="#i-user"/></svg></span><div>
+            <b>Firebase Authentication</b><span>Creates your anonymous player ID.</span>
+            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy ↗</a></div></div>
+          <div class="member"><span class="badge-tile c-amber"><svg class="ic"><use href="#i-chest"/></svg></span><div>
+            <b>Cloud Functions &amp; Firestore</b><span>Store your coins, gems, progress, device record and purchases.</span>
+            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy ↗</a></div></div>
+          <div class="member"><span class="badge-tile c-aqua"><svg class="ic"><use href="#i-download"/></svg></span><div>
+            <b>Cloud Storage for Firebase</b><span>Hosts game updates and level packs the App downloads.</span>
+            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy ↗</a></div></div>
+          <div class="member"><span class="badge-tile c-green"><svg class="ic"><use href="#i-chart"/></svg></span><div>
+            <b>Analytics &amp; Remote Config</b><span>Usage statistics and remote App settings.</span>
+            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy ↗</a></div></div>
+          <div class="member"><span class="badge-tile c-cherry"><svg class="ic"><use href="#i-bug"/></svg></span><div>
+            <b>Firebase Crashlytics</b><span>Crash and error reports.</span>
+            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy ↗</a></div></div>
+          <div class="member"><span class="badge-tile c-pink"><svg class="ic"><use href="#i-shield"/></svg></span><div>
+            <b>App Check · Play Integrity</b><span>Protects our servers from fake or tampered apps.</span>
+            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy ↗</a></div></div>
+          <div class="member"><span class="badge-tile c-amber"><svg class="ic"><use href="#i-cart"/></svg></span><div>
+            <b>Google Play Billing</b><span>Processes in-app purchases and payments.</span>
+            <a href="https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=0&amp;ldt=privacynotice" target="_blank" rel="noopener">Google Payments notice ↗</a></div></div>
+        </div>
+        <p>See also: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use its services</a>.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="ads" data-short="Ads &amp; consent">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-aqua"><svg class="ic"><use href="#i-ad"/></svg></span>
+          <div><p class="eyebrow">Your move</p><h2>Ads and your consent</h2></div></div>
+        <p>The App is free and supported by ads. Ads can be <strong>personalized</strong> (based on your interests, using your
+          advertising ID) or <strong>non-personalized</strong> (based on general context, such as the App itself and your
+          approximate region). Here's how you stay in control:</p>
+        <ol class="steps">
+          <li><b>First launch.</b> In the EEA, the UK, Switzerland and other regions that require it, Google's consent form
+            appears before any ad is requested. You can accept, refuse, or pick specific purposes.</li>
+          <li><b>Change your mind any time.</b> In the App, open the <em>Profile</em> tab and tap <em>Ad choices</em>, or open
+            <em>Settings</em> and tap <em>Privacy &amp; ad choices</em>. These options appear wherever consent applies.</li>
+          <li><b>On your whole device.</b> Reset or delete your advertising ID, or opt out of personalized ads, in your device's
+            <em>Settings → Google → Ads</em> (or <em>Settings → Privacy → Ads</em> on some devices).</li>
+        </ol>
+        <div class="tip"><svg class="ic"><use href="#i-noad"/></svg>
+          <span><strong>Remove Ads</strong> is a one-time purchase that turns off banner, interstitial and app-open ads.
+          Rewarded videos stay available, but they only play when you choose to watch one for a reward.</span></div>
+        <div class="tip"><svg class="ic"><use href="#i-shield"/></svg>
+          <span>We don't sell your personal information for money. Under some US state laws, sharing data with ad partners for
+          personalized ads may count as a "sale" or "sharing". You can opt out using the steps above.</span></div>
+      </div>
+    </section>
+
+    <section class="sec" id="purchases" data-short="In-app purchases">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-amber"><svg class="ic"><use href="#i-cart"/></svg></span>
+          <div><p class="eyebrow">The shop</p><h2>In-app purchases</h2></div></div>
+        <p>You can buy coins, gems, bundles and Remove Ads. Purchases are processed by Google Play. Your payment details are
+          handled only by Google and are never shared with us.</p>
+        <p>Google Play sends us a purchase token and order details. We check them with Google Play before adding the coins, gems
+          or Remove Ads to your account. Google Play also tells us when a purchase is refunded or cancelled, so we can update your
+          account. Purchases are linked to your anonymous player ID through a hashed value so we can restore them and handle
+          refunds. Remove Ads is also restored through your Google Play account when you reinstall.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="sharing" data-short="When we share">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-green"><svg class="ic"><use href="#i-share"/></svg></span>
+          <div><p class="eyebrow">Fair play</p><h2>When we share information</h2></div></div>
+        <p>Apart from the services listed in <a href="#third-parties">Clue 4</a>, we share information only:</p>
+        <ul class="blocks">
+          <li>when required by law, a court order or a valid request from a public authority;</li>
+          <li>to protect the rights, safety or property of our players, ourselves or others, including to investigate fraud;</li>
+          <li>as part of a merger, acquisition or sale of assets, in which case this policy keeps applying to your data.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="retention" data-short="How long we keep it">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-orange"><svg class="ic"><use href="#i-clock"/></svg></span>
+          <div><p class="eyebrow">Save slots</p><h2>How long we keep data</h2></div></div>
+        <ul class="blocks">
+          <li><strong>Game data and device record:</strong> kept while you use the App so your progress can be restored.
+            You can ask us to delete it at any time (see <a href="#rights">Clue 11</a>).</li>
+          <li><strong>Purchase records:</strong> kept as long as needed for refunds, fraud prevention and legal, tax and
+            accounting requirements, even if you ask us to delete your other data.</li>
+          <li><strong>Analytics data:</strong> kept by Google under our retention setting, for no longer than 14 months.</li>
+          <li><strong>Crash reports:</strong> kept by Firebase Crashlytics for 90 days.</li>
+          <li><strong>Ads data:</strong> kept by Google under its own retention policies.</li>
+          <li><strong>Data on your device:</strong> kept until you uninstall the App or clear its data.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="security" data-short="Security">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-lilac"><svg class="ic"><use href="#i-lock"/></svg></span>
+          <div><p class="eyebrow">Locked tiles</p><h2>Security</h2></div></div>
+        <p>Everything sent between the App and our servers is encrypted in transit (HTTPS). Only our server code can reach our
+          database; the App never reads or writes it directly. Every request is checked against your anonymous sign-in and
+          Firebase App Check. We store hashes instead of raw device IDs and purchase tokens. Downloaded games and level packs are
+          checked against a fingerprint (SHA-256) before the App uses them.</p>
+        <p>No system is perfectly secure, but we work hard to protect your information and fix problems quickly.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="transfers" data-short="International transfers">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-aqua"><svg class="ic"><use href="#i-globe"/></svg></span>
+          <div><p class="eyebrow">Across the board</p><h2>International transfers</h2></div></div>
+        <p>Our servers run on Google Cloud / Firebase in the United States (region <code data-config="serverRegion"></code>).
+          Google may also process data in other countries. When data leaves the EEA, the UK or Switzerland, Google relies on
+          safeguards such as the EU Standard Contractual Clauses and the EU-US Data Privacy Framework.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="rights" data-short="Your rights">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-pink"><svg class="ic"><use href="#i-key"/></svg></span>
+          <div><p class="eyebrow">Power-ups</p><h2>Your rights and choices</h2></div></div>
+        <p>Depending on where you live, you may have these rights:</p>
+        <div class="inventory">
+          <div class="slot"><span class="badge-tile c-aqua"><svg class="ic"><use href="#i-eye"/></svg></span><b>Access</b><span>See or get a copy of the data we hold about you.</span></div>
+          <div class="slot"><span class="badge-tile c-orange"><svg class="ic"><use href="#i-pencil"/></svg></span><b>Correct</b><span>Fix data that's wrong.</span></div>
+          <div class="slot"><span class="badge-tile c-cherry"><svg class="ic"><use href="#i-trash"/></svg></span><b>Delete</b><span>Have your data erased.</span></div>
+          <div class="slot"><span class="badge-tile c-lilac"><svg class="ic"><use href="#i-pause"/></svg></span><b>Object or restrict</b><span>Limit some processing, or withdraw consent.</span></div>
+          <div class="slot"><span class="badge-tile c-green"><svg class="ic"><use href="#i-toggle"/></svg></span><b>Opt out</b><span>Of personalized ads, or of the "sale" or "sharing" of data.</span></div>
+          <div class="slot"><span class="badge-tile c-amber"><svg class="ic"><use href="#i-flag"/></svg></span><b>Complain</b><span>To your local data protection authority.</span></div>
+        </div>
+        <p>Withdrawing consent doesn't affect processing done before. We'll never treat you differently for using these rights.</p>
+
+        <div class="quest" id="delete">
+          <h3><svg class="ic"><use href="#i-trash"/></svg> Delete your data</h3>
+          <p>You play without a login, so we need a few details to find your data:</p>
+          <ol>
+            <li>Open the App's <em>Profile</em> tab and note your <strong>ID</strong> under your name (for example <code>ID A1B2C3</code>).</li>
+            <li>Email <a data-config="contactEmail" data-mailto="delete" href="#"></a> with the subject
+              <em>"Delete my data"</em>. Include your ID, your device model and roughly when you installed the App.</li>
+            <li>We'll delete your game data and device record within 30 days and confirm by email.</li>
+          </ol>
+          <p>Purchase records that the law requires us to keep stay as described in <a href="#retention">Clue 8</a>.
+            Uninstalling the App removes everything stored on your device.</p>
+          <div class="actions">
+            <a class="candy sm c-amber" data-mailto="delete" href="#"><svg class="ic"><use href="#i-mail"/></svg> Email delete request</a>
+            <button class="candy sm c-green" type="button" data-copy-email><svg class="ic"><use href="#i-copy"/></svg> <span>Copy email</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="children" data-short="Children">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-green"><svg class="ic"><use href="#i-heart"/></svg></span>
+          <div><p class="eyebrow">Age rating</p><h2>Children</h2></div></div>
+        <p>The App is not directed to children under 13 (or the minimum age in your country), and we don't knowingly collect
+          personal information from them. If you believe a child has given us personal information, contact us and we'll delete it.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="changes" data-short="Policy updates">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-orange"><svg class="ic"><use href="#i-bell"/></svg></span>
+          <div><p class="eyebrow">New version</p><h2>Changes to this policy</h2></div></div>
+        <p>We may update this policy from time to time, for example when we add new games, features or services. We'll change
+          the date at the top and, for significant changes, let you know in the App. Using the App after an update means you
+          accept the updated policy.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="contact" data-short="Contact us">
+      <div class="node" aria-hidden="true"><span class="tile-l"><span class="letter"></span></span></div>
+      <div class="card">
+        <div class="card-head"><span class="badge-tile c-lilac"><svg class="ic"><use href="#i-mail"/></svg></span>
+          <div><p class="eyebrow">Need a hint?</p><h2>Contact us</h2></div></div>
+        <p>Questions about this policy or your data? Contact <strong data-config="developer"></strong> at
+          <a data-config="contactEmail" data-mailto="plain" href="#"></a>.</p>
+        <div class="actions">
+          <a class="candy sm c-lilac" data-mailto="plain" href="#"><svg class="ic"><use href="#i-mail"/></svg> Send us an email</a>
+          <button class="candy sm c-pink" type="button" data-copy-email><svg class="ic"><use href="#i-copy"/></svg> <span>Copy email</span></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="finale" id="finale">
+    <div class="phrase" id="phrase" aria-hidden="true"></div>
+    <h2 id="finaleTitle">Keep reading!</h2>
+    <p id="finaleText"></p>
+    <div class="hero-actions">
+      <a class="candy c-green" href="#top"><svg class="ic"><use href="#i-up"/></svg> Back to top</a>
+      <button class="candy c-aqua" type="button" id="printBtn"><svg class="ic"><use href="#i-printer"/></svg> Print policy</button>
+    </div>
+  </section>
+</div>
+
+<footer>
+  © <span id="year"></span> <span data-config="developer"></span> · <span data-config="appName"></span>. All rights reserved.
+</footer>
+
+<button class="candy sm icon-only c-lilac" id="toTop" type="button" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
+
+<dialog id="picker" aria-labelledby="pickerTitle">
+  <div class="dlg-head">
+    <h2 id="pickerTitle">All sections</h2>
+    <button class="candy sm icon-only c-pink" type="button" id="closePicker" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="pick-grid" id="pickGrid"></div>
+</dialog>
+
+<script>
+  // Edit these values in one place; the page fills them in everywhere.
+  const CONFIG = {
+    appName: "Word Games",
+    developer: "TejasLab",
+    contactEmail: "support@example.com", // TODO: replace with your real support email before publishing
+    packageName: "com.tejaslab.wordgames",
+    serverRegion: "us-central1",
+    effectiveDate: "December 13, 2026"
+  };
+  // One letter per section, revealed as each is read (14 sections, 14 letters).
+  const PHRASE = "PRIVACY CLEARED";
+
+  // ---- Fill config values ----
+  document.querySelectorAll("[data-config]").forEach(el => {
+    const value = CONFIG[el.dataset.config];
+    if (value != null) el.textContent = value;
+  });
+  document.querySelectorAll("[data-mailto]").forEach(el => {
+    el.href = "mailto:" + CONFIG.contactEmail +
+      (el.dataset.mailto === "delete" ? "?subject=" + encodeURIComponent("Delete my data") : "");
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ---- App icon: embedded once (hero), reused for the header and the tab icon ----
+  const iconSrc = document.getElementById("heroIcon").src;
+  document.querySelectorAll("img[data-icon]").forEach(img => { img.src = iconSrc; });
+  document.getElementById("favicon").href = iconSrc;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const POINTS = { A:1,B:3,C:3,D:2,E:1,F:4,G:2,H:4,I:1,J:8,K:5,L:1,M:3,N:1,O:1,P:3,Q:10,R:1,S:1,T:1,U:1,V:4,W:4,X:8,Y:4,Z:10 };
+
+  function tile(letter, extra) {
+    const t = document.createElement("span");
+    t.className = "tile-l" + (extra ? " " + extra : "");
+    t.textContent = letter;
+    if (POINTS[letter]) { const s = document.createElement("sub"); s.textContent = POINTS[letter]; t.appendChild(s); }
+    return t;
+  }
+
+  // ---- Title tiles ----
+  document.querySelectorAll(".title-tiles .row").forEach(row => {
+    [...row.dataset.word].forEach((ch, i) => {
+      const t = tile(ch);
+      t.style.setProperty("--i", i);
+      row.appendChild(t);
+    });
+  });
+
+  // ---- Floating letter tiles ----
+  (function spawnTiles() {
+    const world = document.getElementById("world");
+    const letters = "WORDGAMESPLAYSPELL";
+    const count = window.innerWidth < 640 ? 10 : 18;
+    for (let i = 0; i < count; i++) {
+      const t = tile(letters[i % letters.length]);
+      const size = 28 + Math.random() * 30;
+      t.style.setProperty("--s", size + "px");
+      t.style.left = ((i / count) * 100 + Math.random() * 6 - 3) + "%";
+      t.style.top = (Math.random() * 92) + "%";
+      t.style.setProperty("--r0", Math.round(Math.random() * 50 - 25) + "deg");
+      t.style.setProperty("--dur", (8 + Math.random() * 8).toFixed(1) + "s");
+      t.style.setProperty("--delay", (-Math.random() * 10).toFixed(1) + "s");
+      world.appendChild(t);
+    }
+  })();
+
+  // ---- Sections: letters, HUD slots, finale phrase, section picker ----
+  const secs = Array.from(document.querySelectorAll(".sec"));
+  const total = secs.length;
+  const letters = PHRASE.replace(/\s/g, "");
+  const letterFor = i => letters[i] || "★";
+  const slotsEl = document.getElementById("slots");
+  const phraseEl = document.getElementById("phrase");
+  const slotTiles = [], phraseTiles = [], pickTiles = [];
+
+  // Place a gap wherever PHRASE has a space.
+  let li = 0, word = null;
+  [...PHRASE].forEach(ch => {
+    if (ch === " ") {
+      slotsEl.appendChild(Object.assign(document.createElement("span"), { className: "gap" }));
+      word = null;
+      return;
+    }
+    if (li >= total) return;
+    const s = tile(ch, "empty"); slotsEl.appendChild(s); slotTiles.push(s);
+    if (!word) { word = document.createElement("div"); word.className = "word"; phraseEl.appendChild(word); }
+    const p = tile(ch, "empty"); word.appendChild(p); phraseTiles.push(p);
+    li++;
+  });
+
+  secs.forEach((sec, i) => {
+    sec.querySelector(".node .letter").textContent = letterFor(i);
+  });
+
+  const grid = document.getElementById("pickGrid");
+  const dialog = document.getElementById("picker");
+  secs.forEach((sec, i) => {
+    const a = document.createElement("a");
+    a.className = "pick";
+    a.href = "#" + sec.id;
+    const t = tile(String(i + 1));
+    pickTiles.push(t);
+    const label = document.createElement("span");
+    label.className = "t";
+    label.textContent = sec.dataset.short;
+    a.append(t, label);
+    a.addEventListener("click", () => closeDialog());
+    grid.appendChild(a);
+  });
+
+  function openDialog() { if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", ""); }
+  function closeDialog() { if (typeof dialog.close === "function") dialog.close(); else dialog.removeAttribute("open"); }
+  document.getElementById("pickBtn").addEventListener("click", openDialog);
+  document.getElementById("pickBtn2").addEventListener("click", openDialog);
+  document.getElementById("closePicker").addEventListener("click", closeDialog);
+  dialog.addEventListener("click", e => { if (e.target === dialog) closeDialog(); });
+
+  const finaleTitle = document.getElementById("finaleTitle");
+  const finaleText = document.getElementById("finaleText");
+  const progressText = document.getElementById("progressText");
+  let readCount = 0, celebrated = false;
+
+  function reveal(i) {
+    const fill = (t, cls) => { if (!t) return; t.classList.remove("empty"); t.classList.add("gold", cls); };
+    fill(slotTiles[i], "pop");
+    fill(phraseTiles[i], "lit");
+    const pt = pickTiles[i];
+    if (pt) { pt.classList.add("gold"); pt.firstChild.textContent = letterFor(i); }
+  }
+
+  function updateFinale() {
+    progressText.textContent = readCount + " of " + total + " sections read";
+    if (readCount === total) {
+      finaleTitle.textContent = "Privacy cleared!";
+      finaleText.textContent = "You read every section, so you know exactly how your data is handled.";
+      if (!celebrated) { celebrated = true; confetti(); }
+    } else {
+      finaleTitle.textContent = "Keep reading!";
+      finaleText.textContent = "Each section you read reveals a letter. " + (total - readCount) + " of " + total + " to go.";
+    }
+  }
+
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById("barFill").style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 100) + "%";
+      const line = window.innerHeight * 0.92;
+      let changed = false;
+      secs.forEach((sec, i) => {
+        if (sec.classList.contains("read")) return;
+        if (sec.getBoundingClientRect().bottom < line) {
+          sec.classList.add("read");
+          reveal(i);
+          readCount++;
+          changed = true;
+        }
+      });
+      if (changed) updateFinale();
+      document.getElementById("toTop").classList.toggle("show", window.scrollY > 700);
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  updateFinale();
+  onScroll();
+
+  // ---- Confetti (falling letter tiles) ----
+  function confetti() {
+    if (reduceMotion) return;
+    const layer = document.createElement("div");
+    layer.className = "confetti";
+    for (let i = 0; i < 60; i++) {
+      const p = document.createElement("i");
+      p.appendChild(tile(letters[i % letters.length], i % 3 === 0 ? "gold" : ""));
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.setProperty("--t", (2.2 + Math.random() * 1.8).toFixed(2) + "s");
+      p.style.setProperty("--dx", Math.round(Math.random() * 160 - 80) + "px");
+      p.style.setProperty("--rot", Math.round(180 + Math.random() * 540) + "deg");
+      p.style.animationDelay = (Math.random() * 0.6).toFixed(2) + "s";
+      layer.appendChild(p);
+    }
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 5000);
+  }
+
+  // ---- Copy email ----
+  document.querySelectorAll("[data-copy-email]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const label = btn.querySelector("span");
+      try { await navigator.clipboard.writeText(CONFIG.contactEmail); label.textContent = "Copied!"; }
+      catch (_) { label.textContent = CONFIG.contactEmail; }
+      setTimeout(() => { label.textContent = "Copy email"; }, 2000);
+    });
+  });
+
+  // ---- Theme ----
+  const root = document.documentElement;
+  const themeIcon = document.getElementById("themeIcon");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const syncIcon = () => themeIcon.setAttribute("href", isDark() ? "#i-sun" : "#i-moon");
+  try { const t = localStorage.getItem("wg-pp-theme"); if (t) root.dataset.theme = t; } catch (_) {}
+  syncIcon();
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("wg-pp-theme", root.dataset.theme); } catch (_) {}
+    syncIcon();
+  });
+
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+  document.getElementById("toTop").addEventListener("click", () => window.scrollTo({ top: 0 }));
+</script>
+</body>
+</html>
