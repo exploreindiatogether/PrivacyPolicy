@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Privacy Policy for Video Editor (com.tejaslabs.videoeditor) by Tejas Labs. Learn how your videos, photos, optional Google sign-in, purchases, ads, and account deletion work." />
+  <meta name="theme-color" content="#D1462B" />
+  <title>Privacy Policy — Video Editor</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FF8F6B'/%3E%3Cstop offset='50%25' stop-color='%23E75B3E'/%3E%3Cstop offset='100%25' stop-color='%23CC4329'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 25h32v21a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V25zm0-6a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v3H16v-3z' fill='%23FFF7F3'/%3E%3Cpath d='M28 31v13l11-6.5L28 31z' fill='%23D1462B'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --peach-primary: #d1462b;
+      --peach-deep: #942a15;
+      --peach-vibrant: #ff9472;
+      --peach-soft: #ffb8a0;
+      --peach-blush: #ffe2d6;
+      --peach-tint: #fff1ea;
+      --pro-gold: #ffc145;
+      --pro-gold-ink: #2b1705;
+
+      --bg: #fff7f3;
+      --surface: #ffffff;
+      --surface-low: #fff2ec;
+      --surface-container: #fde7dc;
+      --surface-high: #f9ddd0;
+      --ink: #261613;
+      --ink-muted: #674a41;
+      --ink-soft: #85665c;
+      --outline: #ebc5b6;
+      --outline-subtle: #f4dcd1;
+      --link: #b83820;
+      --badge-green-bg: #e7f6ec;
+      --badge-green-ink: #175c2f;
+      --badge-amber-bg: #fff3db;
+      --badge-amber-ink: #6e4500;
+      --hero-gradient: linear-gradient(135deg, #ff8f6b 0%, #e75b3e 52%, #cc4329 100%);
+      --btn-gradient: linear-gradient(90deg, #e0593d 0%, #ca4229 100%);
+      --shadow-sm: 0 2px 10px rgba(148, 42, 21, 0.06);
+      --shadow-md: 0 12px 32px rgba(148, 42, 21, 0.12);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #140f0e;
+      --surface: #1f1715;
+      --surface-low: #191210;
+      --surface-container: #271d1a;
+      --surface-high: #332521;
+      --ink: #fff5f0;
+      --ink-muted: #d0b7af;
+      --ink-soft: #a98e86;
+      --outline: #4e3a34;
+      --outline-subtle: #352723;
+      --link: #ff9472;
+      --peach-blush: #4f251b;
+      --peach-tint: #2a1c18;
+      --peach-deep: #ffb8a0;
+      --badge-green-bg: #173322;
+      --badge-green-ink: #97e3b0;
+      --badge-amber-bg: #3b2a10;
+      --badge-amber-ink: #ffd17a;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(255, 148, 114, 0.16), transparent 65%),
+        radial-gradient(700px 360px at 10% 0%, rgba(255, 226, 214, 0.45), transparent 60%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[data-theme="dark"] body {
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(255, 148, 114, 0.10), transparent 65%),
+        radial-gradient(700px 360px at 10% 0%, rgba(209, 70, 43, 0.12), transparent 60%),
+        var(--bg);
+    }
+
+    a {
+      color: var(--link);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      opacity: 0.85;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--peach-primary);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    /* Reading progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: transparent;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--hero-gradient);
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 247, 243, 0.86);
+      border-bottom: 1px solid var(--outline-subtle);
+    }
+
+    html[data-theme="dark"] .topbar {
+      background: rgba(20, 15, 14, 0.86);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--hero-gradient);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(209, 70, 43, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-low);
+      border-color: var(--peach-soft);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.98);
+    }
+
+    .pill-btn--primary {
+      background: var(--btn-gradient);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(209, 70, 43, 0.26);
+    }
+
+    .pill-btn--primary:hover {
+      background: var(--btn-gradient);
+      filter: brightness(1.06);
+      border-color: transparent;
+    }
+
+    /* Main Layout */
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--hero-gradient);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 34px 32px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -70px;
+      top: -110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      max-width: 68ch;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(38, 22, 19, 0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-meta code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: #ffffff;
+    }
+
+    /* Highlight Grid ("The Short Version") */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--outline-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .highlight-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--peach-blush);
+      color: var(--peach-deep);
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+
+    .highlight-card h2 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .highlight-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* Two-column Content Grid */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sidebar Navigation & Filter */
+    .sidebar {
+      position: sticky;
+      top: 80px;
+      background: var(--surface);
+      border: 1px solid var(--outline-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 32px 9px 34px;
+      border-radius: 12px;
+      border: 1px solid var(--outline);
+      background: var(--surface-low);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-soft);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+      padding: 2px 5px;
+      font-size: 16px;
+      line-height: 1;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    .search-status {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: -6px 0 10px 2px;
+      min-height: 16px;
+    }
+
+    .toc-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin: 0 0 8px 6px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--surface-low);
+      color: var(--ink);
+      opacity: 1;
+    }
+
+    .toc-link.active {
+      background: var(--peach-blush);
+      color: var(--peach-deep);
+      font-weight: 700;
+    }
+
+    /* Mobile horizontal ToC pill bar (hidden on desktop) */
+    .mobile-toc {
+      display: none;
+      margin-bottom: 18px;
+    }
+
+    /* Main Policy Document */
+    .policy-main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .policy-section {
+      background: var(--surface);
+      border: 1px solid var(--outline-subtle);
+      border-radius: var(--radius-md);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .policy-section.is-muted {
+      opacity: 0.42;
+    }
+
+    .policy-section.is-match {
+      border-color: var(--peach-primary);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--outline-subtle);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--peach-blush);
+      color: var(--peach-deep);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .policy-section h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .policy-section h3 {
+      margin: 20px 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .policy-section p {
+      margin: 0 0 12px;
+      color: var(--ink-muted);
+    }
+
+    .policy-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-section ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+      color: var(--ink-muted);
+    }
+
+    .policy-section li {
+      margin-bottom: 8px;
+    }
+
+    .policy-section li strong,
+    .policy-section p strong {
+      color: var(--ink);
+    }
+
+    code.inline {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      background: var(--surface-container);
+      color: var(--peach-deep);
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+
+    /* Callouts */
+    .callout {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--peach-tint);
+      border-left: 4px solid var(--peach-primary);
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .callout strong {
+      color: var(--peach-deep);
+    }
+
+    /* Filter Chips Row */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--outline);
+      background: var(--surface-low);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--peach-soft);
+      color: var(--ink);
+    }
+
+    .filter-chip.active {
+      background: var(--peach-primary);
+      border-color: var(--peach-primary);
+      color: #ffffff;
+    }
+
+    /* Responsive Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-subtle);
+      border-radius: var(--radius-sm);
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-low);
+      color: var(--ink);
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--outline-subtle);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--outline-subtle);
+      color: var(--ink-muted);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.is-hidden {
+      display: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge--green {
+      background: var(--badge-green-bg);
+      color: var(--badge-green-ink);
+    }
+
+    .badge--amber {
+      background: var(--badge-amber-bg);
+      color: var(--badge-amber-ink);
+    }
+
+    .badge--peach {
+      background: var(--peach-blush);
+      color: var(--peach-deep);
+    }
+
+    /* Deletion Tool Card */
+    .tool-card {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-low);
+      border: 1px solid var(--outline);
+    }
+
+    .tool-card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+    }
+
+    .tool-card p {
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+
+    .tool-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    /* Contact Box */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .contact-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-low);
+      border: 1px solid var(--outline-subtle);
+    }
+
+    .contact-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer & Back-to-top */
+    .footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--outline-subtle);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #261613;
+      color: #fff7f3;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+    }
+
+    html[data-theme="dark"] .toast {
+      background: var(--peach-vibrant);
+      color: #261613;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    mark.hl {
+      background: var(--peach-soft);
+      color: #261613;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--peach-primary);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        display: none;
+      }
+
+      .mobile-toc {
+        display: block;
+        background: var(--surface);
+        border: 1px solid var(--outline-subtle);
+        border-radius: var(--radius-md);
+        padding: 14px;
+      }
+
+      .mobile-toc .toc-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .mobile-toc .toc-link {
+        background: var(--surface-low);
+        padding: 6px 11px;
+        font-size: 12.5px;
+      }
+
+      .mobile-toc .toc-link.active {
+        background: var(--peach-blush);
+        color: var(--peach-deep);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 24px 20px;
+      }
+
+      .policy-section {
+        padding: 20px 18px;
+      }
+
+      .tool-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      .topbar-actions,
+      .sidebar,
+      .mobile-toc,
+      .chip-row,
+      .tool-card,
+      .back-top,
+      .progress-track,
+      .toast {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+
+      .layout-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .hero {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border: 2px solid #d1462b;
+        box-shadow: none !important;
+      }
+
+      .hero p, .hero-meta, .hero-meta code {
+        color: #222222 !important;
+      }
+
+      .policy-section, .highlight-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="16" rx="3.5" fill="#FFF7F3" />
+            <path d="M3 8.5h18" stroke="#D1462B" stroke-width="1.6" />
+            <path d="M8 4l2.2 4.5M14 4l2.2 4.5" stroke="#D1462B" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M10 11.5v5.5l5-2.75-5-2.75z" fill="#D1462B" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Video Editor</span>
+          <span class="brand-sub">Privacy Policy · Tejas Labs</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="pill-btn" href="#account-deletion">Account deletion</a>
+        <button type="button" class="pill-btn" id="themeToggle" aria-pressed="false" title="Switch between Light Peach and Studio Dark theme">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel">Studio Dark</span>
+        </button>
+        <button type="button" class="pill-btn pill-btn--primary" id="printBtn">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="hero" aria-labelledby="policyTitle">
+      <div class="hero-eyebrow">Official Privacy Notice</div>
+      <h1 id="policyTitle">Privacy Policy for Video Editor</h1>
+      <p>
+        Video Editor is an Android video, photo, collage, and teleprompter app developed by
+        <strong>Tejas Labs</strong>. This policy explains clearly what data stays strictly on your
+        device, what limited information is processed to run the app, and how you control your privacy.
+      </p>
+      <div class="hero-meta">
+        <span class="hero-meta-item">Effective date: <strong id="effectiveDateText">December 13, 2026</strong></span>
+        <span class="hero-meta-item">Package: <code>com.tejaslabs.videoeditor</code></span>
+        <span class="hero-meta-item">Contact: <code id="heroEmail">support@example.com</code></span>
+      </div>
+    </section>
+
+    <!-- The Short Version -->
+    <section class="highlights-grid" aria-label="Privacy at a glance">
+      <article class="highlight-card">
+        <div class="highlight-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z"/></svg>
+        </div>
+        <h2>Media Stays on Device</h2>
+        <p>Your photos, videos, music files, voice-over takes, and exports are edited locally on your phone and never uploaded.</p>
+      </article>
+
+      <article class="highlight-card">
+        <div class="highlight-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h2>Optional Google Sign-In</h2>
+        <p>Use every editing feature without signing in. Sign in with Google only if you want cross-device Pro restore or optional edit backups.</p>
+      </article>
+
+      <article class="highlight-card">
+        <div class="highlight-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h2>Diagnostics &amp; Free-Tier Ads</h2>
+        <p>We collect crash reports, usage metrics (toggleable off in Settings), and AdMob data for free-tier users. Pro users see zero ads.</p>
+      </article>
+
+      <article class="highlight-card">
+        <div class="highlight-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+        </div>
+        <h2>Full Deletion Control</h2>
+        <p>Permanently erase your cloud profile, backups, and purchase records anytime via <strong>Settings → Delete account</strong>.</p>
+      </article>
+    </section>
+
+    <!-- Mobile Quick Navigation & Search -->
+    <div class="mobile-toc" aria-label="Quick navigation and search">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="search" class="search-input js-policy-search" placeholder="Search policy (e.g. camera, AdMob, delete)..." aria-label="Search privacy policy" />
+        <button type="button" class="search-clear js-search-clear" aria-label="Clear search">&times;</button>
+      </div>
+      <div class="search-status js-search-status" aria-live="polite"></div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#collect">Information We Collect</a></li>
+        <li><a class="toc-link" href="#not-collected">What We Don't Collect</a></li>
+        <li><a class="toc-link" href="#permissions">Device Permissions</a></li>
+        <li><a class="toc-link" href="#how-we-use">How We Use Data</a></li>
+        <li><a class="toc-link" href="#advertising">Advertising</a></li>
+        <li><a class="toc-link" href="#providers">Service Providers &amp; Data Safety</a></li>
+        <li><a class="toc-link" href="#choices">Your Choices</a></li>
+        <li><a class="toc-link" href="#account-deletion">Retention &amp; Deletion</a></li>
+        <li><a class="toc-link" href="#security">Security</a></li>
+        <li><a class="toc-link" href="#children">Children &amp; Transfers</a></li>
+        <li><a class="toc-link" href="#rights">Your Rights</a></li>
+        <li><a class="toc-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="layout-grid">
+      <!-- Desktop Sticky Sidebar -->
+      <aside class="sidebar" aria-label="Table of contents">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" class="search-input js-policy-search" placeholder="Search policy..." aria-label="Search privacy policy" />
+          <button type="button" class="search-clear js-search-clear" aria-label="Clear search">&times;</button>
+        </div>
+        <div class="search-status js-search-status" aria-live="polite"></div>
+
+        <p class="toc-title">On this page</p>
+        <nav>
+          <ul class="toc-list" id="desktopToc">
+            <li><a class="toc-link active" href="#collect">1. Information We Collect</a></li>
+            <li><a class="toc-link" href="#not-collected">2. What We Do Not Collect</a></li>
+            <li><a class="toc-link" href="#permissions">3. Device Permissions</a></li>
+            <li><a class="toc-link" href="#how-we-use">4. How We Use Information</a></li>
+            <li><a class="toc-link" href="#advertising">5. Advertising &amp; Consent</a></li>
+            <li><a class="toc-link" href="#providers">6. Providers &amp; Data Safety</a></li>
+            <li><a class="toc-link" href="#choices">7. Your Privacy Choices</a></li>
+            <li><a class="toc-link" href="#account-deletion">8. Retention &amp; Deletion</a></li>
+            <li><a class="toc-link" href="#security">9. Security</a></li>
+            <li><a class="toc-link" href="#children">10. Children &amp; Transfers</a></li>
+            <li><a class="toc-link" href="#rights">11. Your Legal Rights</a></li>
+            <li><a class="toc-link" href="#contact">12. Changes &amp; Contact</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Policy Sections -->
+      <div class="policy-main" id="policySections">
+        <!-- 1. Information We Collect -->
+        <section class="policy-section" id="collect">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-num">1</span>
+              <h2>Information We Collect</h2>
+            </div>
+          </div>
+
+          <h3>A. Information You Give Us</h3>
+          <ul>
+            <li>
+              <strong>Google account details (optional):</strong> If you choose to sign in with Google in Settings,
+              we receive and store your display name, email address, and profile photo URL so your account,
+              purchases, and preferences can be recognized across installs.
+            </li>
+            <li>
+              <strong>Draft backups (off by default):</strong> If you are signed in with Google and enable
+              <strong>Settings → Cloud backup → Back up drafts</strong>, the app uploads each project's
+              configuration file (<code class="inline">project.json</code>, containing clip order, trims, effects,
+              and text you type into titles or captions) along with a small thumbnail cover image
+              (<code class="inline">cover.jpg</code>) to your private cloud folder.
+              <em>Your original source photos, videos, and audio files remain on your device and are never uploaded.</em>
+            </li>
+            <li>
+              <strong>Support and feedback emails:</strong> When you tap <strong>Settings → Send feedback</strong>,
+              your email app opens a message pre-filled with basic technical info (app version name and code, Android OS
+              version, device manufacturer and model) alongside whatever message you choose to send us.
+            </li>
+          </ul>
+
+          <h3>B. Information Collected Automatically</h3>
+          <ul>
+            <li>
+              <strong>Account &amp; security identifiers:</strong> On first launch, Firebase Authentication creates an
+              anonymous user ID (<code class="inline">uid</code>) so purchases, downloadable content packs, and
+              diagnostics work without requiring your email. We also process Firebase Installation IDs, Analytics
+              app-instance IDs, and Google Play Integrity / Firebase App Check tokens to prevent abuse.
+            </li>
+            <li>
+              <strong>Usage statistics (optional toggle):</strong> With <strong>Share usage statistics</strong> enabled,
+              we record product events—such as creating projects, opening templates, using editing tools, starting or
+              completing exports (including technical metadata like resolution, frame rate, codec, duration, clip count,
+              and exported file size), viewing the paywall, starting/completing purchases, and ad impressions—along with
+              app version, language tag, and platform (<code class="inline">android</code>).
+            </li>
+            <li>
+              <strong>Crash reports and diagnostics:</strong> Firebase Crashlytics records crash traces and non-fatal
+              engine errors, paired with your app user ID, active screen context, clip count, last export settings,
+              Android OS details, and hardware media-codec names so we can fix device-specific bugs. The Google Mobile
+              Ads SDK also reports its own crash and performance diagnostics when initialized.
+            </li>
+            <li>
+              <strong>Approximate location &amp; ad identifiers (free tier):</strong> For free users where ads are active,
+              Google AdMob collects the Android Advertising ID, App Set ID, ad interaction data, and
+              <strong>approximate location derived from your IP address</strong> to deliver relevant or
+              non-personalized ads, enforce frequency caps, and prevent invalid traffic.
+            </li>
+            <li>
+              <strong>Purchases &amp; entitlements:</strong> When you purchase <strong>Pro</strong> (Monthly, Yearly, or
+              Lifetime) or <strong>Remove Ads</strong>, Google Play processes payment securely. Our servers verify the
+              purchase token via the Google Play Developer API and store your product ID, order ID, subscription state,
+              auto-renew status, and expiry date to keep Pro active on your account. We never see or store payment card
+              details.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 2. What We Do Not Collect -->
+        <section class="policy-section" id="not-collected">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-num">2</span>
+              <h2>Information We Do Not Collect</h2>
+            </div>
+          </div>
+          <p>
+            All video decoding, OpenGL ES compositing, audio mixing, photo editing, and collage rendering run locally on
+            your device. Specifically, we do <strong>not</strong> collect:
+          </p>
+          <ul>
+            <li><strong>Original media &amp; recordings:</strong> Photos, video clips, device music files, teleprompter takes, voice-over recordings, or exported files.</li>
+            <li><strong>Precise location:</strong> GPS coordinates or fine location sensors are never requested or read.</li>
+            <li><strong>Personal device data:</strong> Contacts, calendar events, SMS/messages, call logs, health records, or web browsing history.</li>
+            <li><strong>Payment credentials:</strong> Credit/debit card numbers or bank account information (handled exclusively by Google Play).</li>
+            <li><strong>Arbitrary storage files:</strong> Outside media or <code class="inline">.srt</code> caption files you explicitly pick through Android's system picker.</li>
+            <li><strong>Full installed-apps inventory:</strong> On the Export screen, Android checks locally whether supported social apps (Instagram, WhatsApp, YouTube, TikTok, Facebook) are installed solely to display quick-share shortcuts; this never leaves your phone.</li>
+          </ul>
+        </section>
+
+        <!-- 3. Device Permissions -->
+        <section class="policy-section" id="permissions">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-num">3</span>
+              <h2>Device Permissions We Request</h2>
+            </div>
+          </div>
+          <p>
+            Video Editor uses Android's system Photo Picker on modern devices so we do not ask for broad photo or video
+            library access. Sensitive permissions are requested only when you tap the feature that needs them:
+          </p>
+
+          <div class="chip-row" role="group" aria-label="Filter permissions">
+            <button type="button" class="filter-chip active" data-table="permTable" data-filter="all">All Permissions</button>
+            <button type="button" class="filter-chip" data-table="permTable" data-filter="runtime">Runtime / Prompted</button>
+            <button type="button" class="filter-chip" data-table="permTable" data-filter="legacy">Legacy Android Only</button>
+            <button type="button" class="filter-chip" data-table="permTable" data-filter="system">Service &amp; Network</button>
+          </div>
+
+          <div class="table-wrap">
+            <table id="permTable">
+              <thead>
+                <tr>
+                  <th>Permission</th>
+                  <th>When Requested</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="runtime">
+                  <td><code class="inline">CAMERA</code></td>
+                  <td><span class="badge badge--peach">On Teleprompter open</span></td>
+                  <td>Records video with front or rear camera while your script scrolls on screen.</td>
+                </tr>
+                <tr data-cat="runtime">
+                  <td><code class="inline">RECORD_AUDIO</code></td>
+                  <td><span class="badge badge--peach">On Voice-over / Teleprompter</span></td>
+                  <td>Captures timeline voice-overs and sound for Teleprompter takes (stays on device).</td>
+                </tr>
+                <tr data-cat="runtime">
+                  <td><code class="inline">READ_MEDIA_AUDIO</code></td>
+                  <td><span class="badge badge--peach">On Audio → Device tab</span></td>
+                  <td>Lists local audio tracks saved on Android 13+ phones so you can add them to projects.</td>
+                </tr>
+                <tr data-cat="runtime">
+                  <td><code class="inline">POST_NOTIFICATIONS</code></td>
+                  <td><span class="badge badge--peach">On first Export</span></td>
+                  <td>Shows background export progress, completion, or failure alerts with a Cancel control.</td>
+                </tr>
+                <tr data-cat="legacy">
+                  <td><code class="inline">READ_EXTERNAL_STORAGE</code></td>
+                  <td><span class="badge badge--amber">Android 8–12 only</span></td>
+                  <td>Keeps picked media URIs readable across restarts and lists local music on older Android versions.</td>
+                </tr>
+                <tr data-cat="legacy">
+                  <td><code class="inline">WRITE_EXTERNAL_STORAGE</code></td>
+                  <td><span class="badge badge--amber">Android 8–9 only</span></td>
+                  <td>Saves exported videos, photos, and collages into your Movies/ or Pictures/ folders.</td>
+                </tr>
+                <tr data-cat="system">
+                  <td><code class="inline">FOREGROUND_SERVICE</code><br /><small>(Media Processing / Data Sync)</small></td>
+                  <td><span class="badge badge--green">During Export</span></td>
+                  <td>Lets video/audio exports finish reliably when you minimize the app or turn off the screen.</td>
+                </tr>
+                <tr data-cat="system">
+                  <td><code class="inline">INTERNET</code> &amp; <code class="inline">ACCESS_NETWORK_STATE</code></td>
+                  <td><span class="badge badge--green">Automatic</span></td>
+                  <td>Supports Google sign-in, Play purchase verification, content-pack downloads, Remote Config, crash reports, and free-tier ads.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. How We Use Information -->
+        <section class="policy-section" id="how-we-use">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-num">4</span>
+              <h2>How We Use Information</h2>
+            </div>
+          </div>
+          <ul>
+            <li><strong>To deliver core functionality:</strong> Authenticate accounts, verify and restore Play Billing entitlements across devices, sync optional draft edit backups, and download optional fonts, stickers, LUT filters, music, sound effects, and templates.</li>
+            <li><strong>To maintain reliability and security:</strong> Diagnose codec, preview, and export failures; enforce access rules; and protect Cloud Functions, Firestore, and Storage against tampering or abuse via Play Integrity / App Check.</li>
+            <li><strong>To improve the app:</strong> Measure aggregate feature adoption and export performance (when usage statistics are enabled) and manage remote feature flags.</li>
+            <li><strong>To support the free tier:</strong> Serve and measure ads for users who have not upgraded to Pro or Remove Ads.</li>
+          </ul>
+        </section>
+
+        <!-- 5. Advertising & Consent -->
+        <section class="policy-section" id="advertising">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-num">5</span>
+              <h2>Advertising &amp; Consent (AdMob)</h2>
+            </div>
+          </div>
+          <p>
+            Free users see advertisements served by <strong>Google AdMob</strong> across specific non-editing placements
+            (Home/Export banners, an occasional post-export interstitial, optional rewarded ads to remove the watermark for
+            one export, and frequency-capped app-open resume ads on Home). <strong>Ads never appear inside the active
+            editor timeline or camera screen</strong>, and users with <strong>Pro</strong> or <strong>Remove Ads</strong>
+            see zero ads.
+          </p>
+          <p>
+            In the EEA, UK, and other jurisdictions with consent or privacy-messaging requirements, Video Editor displays
+            Google's <strong>User Messaging Platform (UMP)</strong> consent form before requesting ads. Depending on your
+            selections, Google may serve personalized or non-personalized ads using device identifiers and approximate
+            location. Learn how Google uses information from partner apps at
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a>.
+          </p>
+        </section>
+
+        <!-- 6. Service Providers & Data Safety -->
+        <section class="policy-section" id="providers">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-num">6</span>
+              <h2>Service Providers &amp; Data Safety Summary</h2>
+            </div>
+          </div>
+          <p>
+            We rely on Google LLC services to operate backend, billing, analytics, diagnostics, and free-tier advertising:
+            <strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Crashlytics,
+            Google Analytics for Firebase, Remote Config, App Check), <strong>Google Play Billing</strong>, and
+            <strong>Google AdMob &amp; UMP</strong>. See Google's Privacy Policy at
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
+            <strong>We do not sell your personal information.</strong>
+          </p>
+
+          <div class="callout">
+            <strong>Processor vs. Sharing Distinction:</strong> Transfers to Firebase to process data strictly on our behalf
+            are service-provider processing. Data sent by the Google Mobile Ads SDK for ad delivery and measurement is
+            shared with Google as an advertising partner (only when ads are enabled for free users).
+          </div>
+
+          <div class="chip-row" role="group" aria-label="Filter data safety rows">
+            <button type="button" class="filter-chip active" data-table="safetyTable" data-filter="all">All Data Types</button>
+            <button type="button" class="filter-chip" data-table="safetyTable" data-filter="optional">Optional / User Choice</button>
+            <button type="button" class="filter-chip" data-table="safetyTable" data-filter="shared">Shared for Ads / Diagnostics</button>
+          </div>
+
+          <div class="table-wrap">
+            <table id="safetyTable">
+              <thead>
+                <tr>
+                  <th>Data Type</th>
+                  <th>Status</th>
+                  <th>Purposes &amp; Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="optional">
+                  <td><strong>Name, Email &amp; Profile Photo URL</strong></td>
+                  <td><span class="badge badge--green">Optional</span><br /><small>Not shared</small></td>
+                  <td>App functionality &amp; account management (Firebase Auth / <code class="inline">users/{uid}</code>, only when you sign in with Google).</td>
+                </tr>
+                <tr data-cat="required">
+                  <td><strong>User IDs &amp; Device/App IDs</strong></td>
+                  <td><span class="badge badge--peach">Collected</span><br /><small>Ad ID shared in free tier</small></td>
+                  <td>Account binding, analytics, fraud prevention (Firebase UID, App Check, Installation ID; Advertising ID &amp; App Set ID for free-tier AdMob).</td>
+                </tr>
+                <tr data-cat="optional">
+                  <td><strong>Purchase History</strong></td>
+                  <td><span class="badge badge--green">Only on purchase</span><br /><small>Not shared</small></td>
+                  <td>Unlocking and restoring Pro or Remove Ads via Google Play Billing &amp; Cloud Functions verification.</td>
+                </tr>
+                <tr data-cat="shared">
+                  <td><strong>Approximate Location (IP-based)</strong></td>
+                  <td><span class="badge badge--amber">Shared (Free tier ads)</span></td>
+                  <td>Advertising, analytics, and fraud prevention via Google Mobile Ads SDK.</td>
+                </tr>
+                <tr data-cat="optional">
+                  <td><strong>Project Edits JSON &amp; Cover Frame</strong></td>
+                  <td><span class="badge badge--green">Optional (Off by default)</span></td>
+                  <td>Cloud draft backup metadata/settings (<code class="inline">project.json</code>, <code class="inline">cover.jpg</code>) if enabled in Settings.</td>
+                </tr>
+                <tr data-cat="shared">
+                  <td><strong>App Interactions, Crash Logs &amp; Diagnostics</strong></td>
+                  <td><span class="badge badge--amber">Toggleable Analytics</span><br /><small>Crash/Ads diagnostics</small></td>
+                  <td>Stability, codec error diagnostics, and feature analytics (Firebase Crashlytics, Analytics &amp; Ads SDK).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. Your Choices -->
+        <section class="policy-section" id="choices">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-num">7</span>
+              <h2>Your Privacy Choices</h2>
+            </div>
+          </div>
+          <ul>
+            <li><strong>Opt out of usage analytics:</strong> Toggle off <strong>Settings → Privacy → Share usage statistics</strong> at any time to stop Firebase Analytics event collection.</li>
+            <li><strong>Manage ad privacy &amp; personalization:</strong> Use <strong>Settings → Privacy → Ad privacy choices</strong> (displayed in eligible regions), reset or delete your Advertising ID in Android System Settings, or upgrade to Pro / Remove Ads.</li>
+            <li><strong>Control cloud backups:</strong> Draft cloud backup is off by default and can be switched off at any time in <strong>Settings → Cloud backup</strong>.</li>
+            <li><strong>Export notifications:</strong> Manage or disable export notifications in Android's app notification settings.</li>
+            <li><strong>App language:</strong> Choose English, Hindi, Spanish, Portuguese, or Indonesian in <strong>Settings → Language</strong> (Android 13+).</li>
+          </ul>
+        </section>
+
+        <!-- 8. Retention and Account Deletion -->
+        <section class="policy-section" id="account-deletion">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-num">8</span>
+              <h2>Data Retention &amp; Account Deletion</h2>
+            </div>
+          </div>
+          <p>
+            We keep account, purchase, and optional draft backup records while your account remains active. Crash reports
+            and usage analytics are retained automatically according to Google Firebase limits (typically up to <strong>90 days</strong>
+            for Crashlytics logs and up to <strong>14 months</strong> for Google Analytics for Firebase data) and are not
+            linked to your Google name or email address.
+          </p>
+
+          <h3>How to Delete Your Account &amp; Cloud Data</h3>
+          <ul>
+            <li>
+              <strong>Inside the app (instant deletion):</strong> Open <strong>Settings → Account → Delete account</strong>.
+              Confirming runs our <code class="inline">deleteAccount</code> backend function, which permanently erases
+              your user profile, usage counters, purchase records, entitlements, token bindings, backed-up draft files
+              in Cloud Storage, and Firebase Authentication account. <em>Drafts and media saved locally on your phone are not touched.</em>
+            </li>
+            <li>
+              <strong>If you no longer have the app:</strong> Email <a href="mailto:support@example.com?subject=Video%20Editor%20-%20Account%20Deletion%20Request">support@example.com</a>
+              from the Google account email linked to your profile (or include your Google email / app User ID) to request
+              complete cloud account deletion.
+            </li>
+            <li>
+              <strong>Active Google Play subscriptions:</strong> Deleting your Video Editor account does <strong>not</strong>
+              cancel recurring Google Play subscriptions. Cancel subscriptions separately in
+              <a href="https://play.google.com/store/account/subscriptions?package=com.tejaslabs.videoeditor" target="_blank" rel="noopener noreferrer">Google Play Subscriptions</a>
+              (or via <strong>Settings → Subscription → Manage subscription</strong>) to avoid future charges.
+            </li>
+          </ul>
+
+          <div class="tool-card">
+            <h3>Request Deletion by Email (Web Helper)</h3>
+            <p>Don't have the app installed? Enter your Google account email or optional app User ID below to pre-fill a deletion request email in your mail client.</p>
+            <form class="tool-form" id="deletionForm">
+              <input type="text" class="text-input" id="deletionAccountInput" placeholder="Google email used in app (optional)" aria-label="Google email or User ID for deletion request" />
+              <button type="submit" class="pill-btn pill-btn--primary">Open Deletion Email</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 9. Security -->
+        <section class="policy-section" id="security">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-num">9</span>
+              <h2>Security</h2>
+            </div>
+          </div>
+          <p>
+            All network communications with Firebase, Google Play, and AdMob are encrypted in transit via TLS/HTTPS.
+            Cloud Firestore and Cloud Storage enforce default-deny security rules restricting profiles and draft backups
+            strictly to the authenticated owner (<code class="inline">uid</code>), while entitlement records and purchase
+            validations can only be written server-side by Cloud Functions. Backend requests are protected with
+            <strong>Firebase App Check</strong> backed by <strong>Google Play Integrity</strong> so only genuine copies
+            of Video Editor can interact with backend resources. Local Android device backup (<code class="inline">allowBackup</code>)
+            is disabled.
+          </p>
+        </section>
+
+        <!-- 10. Children & International Transfers -->
+        <section class="policy-section" id="children">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-num">10</span>
+              <h2>Children's Privacy &amp; International Transfers</h2>
+            </div>
+          </div>
+          <p>
+            <strong>Children:</strong> Video Editor is not directed to children under 13 (or the higher minimum digital
+            consent age under applicable local law), its ads are not Families-certified, and we do not knowingly collect
+            personal information from children. If you believe a child has provided personal data through the app,
+            contact us at <a href="mailto:support@example.com">support@example.com</a> and we will promptly delete it.
+          </p>
+          <p>
+            <strong>International Data Transfers:</strong> Our backend Cloud Functions operate in the United States
+            (<code class="inline">us-central1</code>) and our service providers (Google LLC) may process data globally
+            outside your country of residence using recognized transfer safeguards such as Standard Contractual Clauses.
+          </p>
+        </section>
+
+        <!-- 11. Your Rights -->
+        <section class="policy-section" id="rights">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-num">11</span>
+              <h2>Your Legal Rights (GDPR, UK GDPR, CCPA/CPRA, DPDP &amp; Other Regions)</h2>
+            </div>
+          </div>
+          <p>
+            Depending on where you live—including the European Economic Area, United Kingdom, California and other US
+            states, Brazil, Indonesia, or India—you may have legal rights to:
+          </p>
+          <ul>
+            <li>Access, confirm, or receive a copy of personal data we hold about you.</li>
+            <li>Correct inaccurate personal data or request permanent deletion of your data.</li>
+            <li>Withdraw consent (for example, ad personalization or optional analytics) at any time without affecting prior lawful processing.</li>
+            <li>Object to or restrict certain processing and exercise rights without discrimination.</li>
+            <li>Lodge a complaint or grievance with your local data protection authority or supervisory regulator.</li>
+          </ul>
+          <p>You can exercise deletion and analytics controls directly in-app, or email our privacy contact below.</p>
+        </section>
+
+        <!-- 12. Changes & Contact -->
+        <section class="policy-section" id="contact">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-num">12</span>
+              <h2>Policy Changes &amp; Contact Us</h2>
+            </div>
+          </div>
+          <p>
+            We may update this Privacy Policy whenever the app's features or data practices evolve. When we do, we will
+            update the effective date at the top of this page and notify you inside the app for material changes.
+          </p>
+
+          <div class="contact-grid">
+            <div class="contact-item">
+              <div class="contact-label">Developer / Publisher</div>
+              <div class="contact-value">Tejas Labs</div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">Application ID</div>
+              <div class="contact-value"><code class="inline">com.tejaslabs.videoeditor</code></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-label">Privacy &amp; Support Email</div>
+              <div class="contact-value">
+                <a id="contactEmailLink" href="mailto:support@example.com">support@example.com</a>
+                <button type="button" class="pill-btn" id="copyEmailBtn" style="padding:4px 10px;font-size:12px;">Copy</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>&copy; 2026 Tejas Labs · Video Editor (<code class="inline">com.tejaslabs.videoeditor</code>)</span>
+    <span>Last updated: December 13, 2026</span>
+  </footer>
+
+  <button type="button" class="back-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      // Single place to adjust contact/policy constants when publishing live.
+      const POLICY_CONFIG = {
+        appName: "Video Editor",
+        developerName: "Tejas Labs",
+        packageName: "com.tejaslabs.videoeditor",
+        supportEmail: "support@example.com",
+        effectiveDate: "December 13, 2026",
+      };
+
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+      const progressBar = document.getElementById("progressBar");
+      const backToTop = document.getElementById("backToTop");
+      const toastEl = document.getElementById("toast");
+      const printBtn = document.getElementById("printBtn");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("visible"), 2400);
+      }
+
+      // Theme persistence (Peach Light default, Studio Dark option)
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        htmlEl.setAttribute("data-theme", isDark ? "dark" : "light");
+        if (themeToggle) themeToggle.setAttribute("aria-pressed", String(isDark));
+        if (themeIcon) themeIcon.textContent = isDark ? "☀️" : "🌙";
+        if (themeLabel) themeLabel.textContent = isDark ? "Peach Light" : "Studio Dark";
+      }
+
+      try {
+        const savedTheme = localStorage.getItem("ve_privacy_theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          applyTheme(savedTheme);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          applyTheme("dark");
+        } else {
+          applyTheme("light");
+        }
+      } catch (_) {
+        applyTheme("light");
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+          const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          applyTheme(next);
+          try { localStorage.setItem("ve_privacy_theme", next); } catch (_) {}
+        });
+      }
+
+      if (printBtn) {
+        printBtn.addEventListener("click", () => window.print());
+      }
+
+      function buildDeletionMailto(identifier) {
+        const subject = encodeURIComponent(POLICY_CONFIG.appName + " - Account & Data Deletion Request");
+        const bodyLines = [
+          "Hello " + POLICY_CONFIG.developerName + " team,",
+          "",
+          "Please delete my " + POLICY_CONFIG.appName + " (" + POLICY_CONFIG.packageName + ") account and all associated cloud data (profile, purchase records, entitlements, and backed-up drafts).",
+          "",
+          "Google account email / User ID: " + (identifier || "[Enter your Google account email or app User ID here]"),
+          "",
+          "I understand that local drafts on my phone are not removed and that active Google Play subscriptions must be cancelled in Google Play.",
+        ];
+        return "mailto:" + POLICY_CONFIG.supportEmail + "?subject=" + subject + "&body=" + encodeURIComponent(bodyLines.join("\n"));
+      }
+
+      function bindSectionControls(root) {
+        root.querySelectorAll(".filter-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const tableId = chip.getAttribute("data-table");
+            const filter = chip.getAttribute("data-filter");
+            const table = document.getElementById(tableId);
+            if (!table) return;
+
+            chip.parentElement.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+            chip.classList.add("active");
+
+            table.querySelectorAll("tbody tr").forEach((row) => {
+              const cat = row.getAttribute("data-cat") || "";
+              row.classList.toggle("is-hidden", filter !== "all" && cat !== filter);
+            });
+          });
+        });
+
+        const form = root.querySelector("#deletionForm");
+        if (form) {
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const inp = root.querySelector("#deletionAccountInput");
+            const identifier = (inp ? inp.value : "").trim();
+            window.location.href = buildDeletionMailto(identifier);
+            showToast("Opening email client for deletion request...");
+          });
+        }
+
+        const copyBtn = root.querySelector("#copyEmailBtn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(POLICY_CONFIG.supportEmail);
+              showToast("Copied " + POLICY_CONFIG.supportEmail);
+            } catch (_) {
+              showToast("Email: " + POLICY_CONFIG.supportEmail);
+            }
+          });
+        }
+      }
+
+      // Live Policy Search & Highlighting
+      const sections = Array.from(document.querySelectorAll(".policy-section"));
+      const searchInputs = Array.from(document.querySelectorAll(".js-policy-search"));
+      const searchClears = Array.from(document.querySelectorAll(".js-search-clear"));
+      const searchStatuses = Array.from(document.querySelectorAll(".js-search-status"));
+
+      sections.forEach((sec) => bindSectionControls(sec));
+
+      // Store clean original HTML for safe highlight reset
+      const originalSectionMarkup = new Map();
+      sections.forEach((sec) => originalSectionMarkup.set(sec.id, sec.innerHTML));
+
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function highlightTextNodes(root, regex) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const tag = node.parentElement ? node.parentElement.tagName : "";
+            if (tag === "SCRIPT" || tag === "STYLE" || tag === "INPUT" || tag === "BUTTON" || tag === "SVG") {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          },
+        });
+        const nodes = [];
+        let cur;
+        while ((cur = walker.nextNode())) nodes.push(cur);
+
+        nodes.forEach((textNode) => {
+          const text = textNode.nodeValue;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIdx) {
+              frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+            }
+            const mark = document.createElement("mark");
+            mark.className = "hl";
+            mark.textContent = match[0];
+            frag.appendChild(mark);
+            lastIdx = regex.lastIndex;
+          }
+          if (lastIdx < text.length) {
+            frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+          }
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+      }
+
+      function runSearch(rawQuery) {
+        const query = rawQuery.trim();
+        searchInputs.forEach((inp) => {
+          if (inp.value !== rawQuery) inp.value = rawQuery;
+        });
+        searchClears.forEach((btn) => btn.classList.toggle("visible", query.length > 0));
+
+        if (!query) {
+          sections.forEach((sec) => {
+            if (sec.querySelector("mark.hl")) {
+              sec.innerHTML = originalSectionMarkup.get(sec.id);
+              bindSectionControls(sec);
+            }
+            sec.classList.remove("is-muted", "is-match");
+          });
+          searchStatuses.forEach((el) => { el.textContent = ""; });
+          return;
+        }
+
+        const regex = new RegExp(escapeRegExp(query), "gi");
+        let matchCount = 0;
+
+        sections.forEach((sec) => {
+          sec.innerHTML = originalSectionMarkup.get(sec.id);
+          const text = sec.textContent || "";
+          const matched = text.toLowerCase().includes(query.toLowerCase());
+          sec.classList.toggle("is-match", matched);
+          sec.classList.toggle("is-muted", !matched);
+          if (matched) {
+            matchCount++;
+            highlightTextNodes(sec, regex);
+          }
+          bindSectionControls(sec);
+        });
+
+        const msg = matchCount === 0
+          ? "No matching sections found"
+          : "Matched " + matchCount + (matchCount === 1 ? " section" : " sections");
+        searchStatuses.forEach((el) => { el.textContent = msg; });
+      }
+
+      searchInputs.forEach((inp) => {
+        inp.addEventListener("input", () => runSearch(inp.value));
+      });
+      searchClears.forEach((btn) => {
+        btn.addEventListener("click", () => runSearch(""));
+      });
+
+      const tocLinks = Array.from(document.querySelectorAll(".toc-list .toc-link"));
+      function setActiveToc(id) {
+        tocLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === id);
+        });
+      }
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          const href = link.getAttribute("href");
+          if (href) setActiveToc(href);
+        });
+      });
+
+      // Scroll progress bar, back-to-top visibility & bottom-of-page active section
+      function onScroll() {
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct.toFixed(1) + "%";
+        if (backToTop) backToTop.classList.toggle("visible", window.scrollY > 420);
+        if (maxScroll > 0 && window.scrollY >= maxScroll - 24 && sections.length > 0) {
+          setActiveToc("#" + sections[sections.length - 1].id);
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      if (backToTop) {
+        backToTop.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      // Active ToC Scroll-Spy
+      if ("IntersectionObserver" in window && tocLinks.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length > 0) {
+              setActiveToc("#" + visible[0].target.id);
+            }
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0.01 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>
