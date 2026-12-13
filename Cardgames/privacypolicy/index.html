@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Privacy Policy for Cards Multiple Games (Android): what data the app collects, why, who it is shared with, how long it is kept and the choices you have.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0E3B2C">
+<title>Privacy Policy · Cards Multiple Games</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='2' width='52' height='60' rx='8' fill='%23FBF6E9' stroke='%23C9A54C' stroke-width='3'/%3E%3Cpath d='M32 12c-8 9-17 14-17 22a8 8 0 0 0 14 5l-3 11h12l-3-11a8 8 0 0 0 14-5c0-8-9-13-17-22z' fill='%231B1B22'/%3E%3C/svg%3E">
+<style>
+  /* ---------- Tokens: "felt" (dark, default) and "paper" (light) ---------- */
+  :root {
+    --felt-1: #15573F;
+    --felt-2: #0E3B2C;
+    --felt-3: #082419;
+    --card: #FBF6E9;
+    --card-2: #F2EAD3;
+    --ink: #1D1B24;
+    --muted: #5C5648;
+    --line: #E2D7B8;
+    --gold: #D8B25A;
+    --gold-2: #A98234;
+    --red: #C8283C;
+    --black: #1B1B22;
+    --link: #1E6B4E;
+    --on-felt: #F4EFE0;
+    --on-felt-muted: rgba(244, 239, 224, .72);
+    --shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 10px 30px rgba(0, 0, 0, .35);
+    --radius: 18px;
+    --font: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  :root[data-theme="paper"] {
+    --felt-1: #F7F1E1;
+    --felt-2: #EFE6CC;
+    --felt-3: #E6DABA;
+    --card: #FFFFFF;
+    --card-2: #F7F2E4;
+    --line: #E8DEC4;
+    --gold: #9C7424;
+    --on-felt: #1D1B24;
+    --on-felt-muted: #5C5648;
+    --shadow: 0 1px 2px rgba(60, 45, 10, .08), 0 8px 24px rgba(60, 45, 10, .12);
+  }
+
+  /* ---------- Base ---------- */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body {
+    margin: 0; min-height: 100vh;
+    font: 17px/1.65 var(--font);
+    color: var(--on-felt);
+    background:
+      radial-gradient(1200px 700px at 50% -10%, var(--felt-1), transparent 70%),
+      radial-gradient(900px 600px at 100% 100%, rgba(0,0,0,.25), transparent 70%),
+      linear-gradient(180deg, var(--felt-2), var(--felt-3));
+    background-attachment: fixed;
+  }
+  body::before { /* felt grain */
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  :root[data-theme="paper"] body::before { opacity: .04; }
+  a { color: var(--link); font-weight: 650; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+  code { font: 600 .86em ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); background: var(--card-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+  .skip { position: absolute; left: -999px; top: 8px; z-index: 99; background: var(--card); color: var(--ink); padding: 10px 14px; border-radius: 10px; }
+  .skip:focus { left: 8px; }
+  .red { color: var(--red); }
+  .blk { color: var(--black); }
+
+  /* ---------- Top bar ---------- */
+  .bar {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--felt-3) 78%, transparent);
+    backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border-bottom: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  }
+  :root[data-theme="paper"] .bar { background: color-mix(in srgb, var(--felt-1) 85%, transparent); }
+  .bar-in { max-width: 1120px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--on-felt); text-decoration: none; margin-right: auto; min-width: 0; }
+  .brand-mark { width: 34px; height: 40px; flex: none; }
+  .brand b { display: block; font-size: 16px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand small { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--on-felt-muted); }
+  .btn {
+    appearance: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: 650 14px/1 var(--font); color: var(--on-felt); text-decoration: none;
+    background: transparent; border: 1.5px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    padding: 9px 14px; border-radius: 999px; transition: background .15s, transform .1s;
+  }
+  .btn:hover { background: color-mix(in srgb, var(--gold) 16%, transparent); }
+  .btn:active { transform: translateY(1px); }
+  .btn.solid { background: linear-gradient(180deg, #E9C56E, var(--gold-2)); color: #2A1E05; border-color: transparent; box-shadow: 0 3px 0 #7A5A1C; }
+  .btn.solid:active { box-shadow: 0 1px 0 #7A5A1C; transform: translateY(2px); }
+  .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-btn { padding: 8px; }
+  .progress { height: 3px; background: transparent; }
+  .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), #F3DB97); }
+
+  /* ---------- Hero ---------- */
+  .hero { max-width: 1120px; margin: 0 auto; padding: 56px 18px 34px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 30px; align-items: center; }
+  .kicker { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  h1 { font-family: var(--font-serif); font-weight: 700; font-size: clamp(38px, 6.5vw, 64px); line-height: 1.05; margin: 10px 0 14px; letter-spacing: -.01em; }
+  .lede { font-size: 19px; color: var(--on-felt-muted); max-width: 560px; margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--on-felt-muted); }
+  .meta b { color: var(--on-felt); font-weight: 650; }
+
+  .fan { position: relative; height: 230px; }
+  .pc {
+    position: absolute; left: 50%; top: 10px; width: 132px; height: 186px; margin-left: -66px;
+    background: var(--card); border-radius: 12px; border: 1px solid #E5DAB9;
+    box-shadow: 0 12px 24px rgba(0,0,0,.35);
+    transform-origin: 50% 120%; transform: rotate(var(--r)) translateY(0);
+    transition: transform .35s cubic-bezier(.3,1.4,.5,1);
+    display: grid; place-items: center; font-family: var(--font-serif);
+  }
+  .pc::before, .pc::after { content: attr(data-c); position: absolute; font: 700 20px/1 var(--font-serif); color: inherit; white-space: pre; text-align: center; }
+  .pc::before { left: 10px; top: 10px; }
+  .pc::after { right: 10px; bottom: 10px; transform: rotate(180deg); }
+  .pc span { font-size: 64px; line-height: 1; }
+  .fan:hover .pc { transform: rotate(calc(var(--r) * 1.35)) translateY(-6px); }
+  .pc.back {
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.12) 0 6px, transparent 6px 12px),
+      linear-gradient(160deg, #1E6B4E, #0E3B2C);
+    border: 6px solid var(--card);
+  }
+  .pc.back span { color: var(--gold); font-size: 40px; }
+
+  /* ---------- Summary chips ---------- */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+  .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 6px 0 40px; }
+  .sum {
+    background: color-mix(in srgb, var(--card) 8%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+    border-radius: var(--radius); padding: 18px 16px; color: var(--on-felt);
+  }
+  :root[data-theme="paper"] .sum { background: var(--card); box-shadow: var(--shadow); border-color: var(--line); }
+  .sum .suit { font: 700 26px/1 var(--font-serif); display: block; margin-bottom: 8px; }
+  .sum b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .sum p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--on-felt-muted); }
+  :root:not([data-theme="paper"]) .sum .suit.blk { color: var(--on-felt); }
+
+  /* ---------- Layout: contents + policy ---------- */
+  .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 40px; }
+  .toc { position: sticky; top: 86px; max-height: calc(100vh - 110px); overflow: auto; padding-right: 4px; }
+  .toc h2 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 10px 12px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+  .toc li { counter-increment: t; }
+  .toc a {
+    display: flex; gap: 10px; align-items: baseline; padding: 7px 12px; border-radius: 10px;
+    color: var(--on-felt-muted); font-weight: 600; font-size: 14.5px; text-decoration: none; line-height: 1.35;
+    border-left: 3px solid transparent;
+  }
+  .toc a::before { content: counter(t, decimal-leading-zero); font: 700 12px/1 ui-monospace, Menlo, monospace; color: var(--gold); opacity: .8; min-width: 20px; }
+  .toc a:hover { color: var(--on-felt); background: color-mix(in srgb, var(--gold) 10%, transparent); }
+  .toc a.on { color: var(--on-felt); background: color-mix(in srgb, var(--gold) 16%, transparent); border-left-color: var(--gold); }
+  .toc-mobile { display: none; }
+
+  /* ---------- Policy cards ---------- */
+  .policy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; counter-reset: s; min-width: 0; }
+  .sec {
+    position: relative; counter-increment: s;
+    background: var(--card); color: var(--ink); border-radius: var(--radius);
+    padding: 28px 34px 30px 34px; box-shadow: var(--shadow);
+    border: 1px solid #E8DDBF;
+  }
+  .sec::before { /* corner index, like a card rank */
+    content: counter(s); position: absolute; top: 14px; right: 18px;
+    font: 700 15px/1 var(--font-serif); color: var(--gold-2); opacity: .9;
+  }
+  .sec h2 { font-family: var(--font-serif); font-size: clamp(23px, 3.4vw, 28px); line-height: 1.2; margin: 0 0 12px; padding-right: 30px; display: flex; gap: 12px; align-items: baseline; }
+  .sec h2 .s { font-size: .9em; flex: none; }
+  .sec h3 { font-size: 17px; margin: 22px 0 8px; }
+  .sec p { margin: 0 0 12px; }
+  .sec ul, .sec ol { margin: 0 0 12px; padding-left: 22px; }
+  .sec li { margin-bottom: 7px; }
+  .sec li::marker { color: var(--gold-2); }
+  .sec > :last-child { margin-bottom: 0; }
+  .sec a { color: var(--link); }
+  .muted { color: var(--muted); }
+
+  .note {
+    display: flex; gap: 12px; align-items: flex-start; background: var(--card-2); border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 16px; margin: 14px 0 4px; font-size: 15.5px;
+  }
+  .note .s { font: 700 20px/1.2 var(--font-serif); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; padding: 0; list-style: none; }
+  .tags li { margin: 0; font-size: 14px; font-weight: 650; padding: 6px 12px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); color: var(--muted); }
+  .tags.no li { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+
+  .table-wrap { overflow-x: auto; margin: 6px 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  th { background: var(--card-2); font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+
+  .partners { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 8px 0 12px; }
+  .partner { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .partner b { display: block; font-size: 16px; }
+  .partner span { display: block; font-size: 14.5px; color: var(--muted); margin: 3px 0 6px; line-height: 1.45; }
+  .partner a { font-size: 14px; }
+
+  .rights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 14px; }
+  .right { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .right b { display: block; }
+  .right span { font-size: 14.5px; color: var(--muted); line-height: 1.45; display: block; }
+
+  .steps { counter-reset: st; list-style: none; padding: 0 !important; display: grid; gap: 10px; }
+  .steps li { counter-increment: st; position: relative; padding: 12px 14px 12px 56px; background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; margin: 0; }
+  .steps li::before {
+    content: counter(st); position: absolute; left: 12px; top: 10px; width: 32px; height: 32px; border-radius: 8px;
+    display: grid; place-items: center; font: 700 16px/1 var(--font-serif); color: var(--card);
+    background: var(--black); box-shadow: inset 0 0 0 2px var(--gold);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .sec .btn { color: var(--ink); border-color: var(--gold-2); }
+  .sec .btn.solid { color: #2A1E05; }
+
+  /* ---------- Footer ---------- */
+  footer { text-align: center; padding: 26px 18px 46px; color: var(--on-felt-muted); font-size: 14px; }
+  footer .suits { font: 700 22px/1 var(--font-serif); letter-spacing: 10px; margin-bottom: 10px; }
+  :root:not([data-theme="paper"]) footer .suits .blk { color: var(--on-felt); }
+  .to-top {
+    position: fixed; right: 18px; bottom: 18px; z-index: 15; opacity: 0; pointer-events: none; transform: translateY(10px);
+    transition: opacity .2s, transform .2s;
+  }
+  .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 40; opacity: 0;
+    background: var(--black); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 650;
+    box-shadow: 0 0 0 1.5px var(--gold), 0 10px 24px rgba(0,0,0,.35); transition: opacity .2s, transform .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .toc { display: none; }
+    .toc-mobile { display: block; margin-bottom: 4px; }
+    .toc-mobile select {
+      width: 100%; min-width: 0; max-width: 100%; font: 650 15px var(--font); padding: 12px 14px; border-radius: 12px;
+      background: var(--card); color: var(--ink); border: 1px solid var(--line);
+    }
+    .summary { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; padding-top: 34px; text-align: left; }
+    .fan { display: none; }
+    .sec { padding: 22px 20px 24px; }
+    .partners, .rights { grid-template-columns: 1fr; }
+    table { min-width: 0; }
+    thead { display: none; }
+    table, tbody, tr, td { display: block; }
+    tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    tr:last-child { border-bottom: 0; }
+    td { padding: 0; border: 0; }
+    td:first-child { margin-bottom: 2px; white-space: normal; }
+    .bar .label { display: none; }
+    body { font-size: 16.5px; }
+  }
+  @media (max-width: 420px) { .summary { grid-template-columns: 1fr; } }
+
+  /* ---------- Print ---------- */
+  @media print {
+    :root { --on-felt: #000; --on-felt-muted: #333; }
+    body { background: #fff; color: #000; font-size: 12pt; }
+    body::before, .bar, .toc, .toc-mobile, .fan, .to-top, .toast, .actions, .no-print { display: none !important; }
+    .layout { grid-template-columns: 1fr; }
+    .sec { box-shadow: none; border: 0; padding: 0; break-inside: auto; }
+    .sec h2 { break-after: avoid; }
+    .sum { border: 1px solid #ccc; }
+    a { color: #000; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 10pt; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#policy">Skip to the policy</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <svg class="brand-mark" viewBox="0 0 34 40" aria-hidden="true">
+        <rect x="1" y="1" width="32" height="38" rx="5" fill="#FBF6E9" stroke="#D8B25A" stroke-width="2"/>
+        <path d="M17 9c-4.5 5-9.5 7.8-9.5 12.2a4.5 4.5 0 0 0 7.8 3l-1.7 6.3h6.8l-1.7-6.3a4.5 4.5 0 0 0 7.8-3C26.5 16.8 21.5 14 17 9z" fill="#1B1B22"/>
+      </svg>
+      <span><b data-config="appName">Cards Multiple Games</b><small>Privacy Policy</small></span>
+    </a>
+    <button class="btn icon-btn" type="button" id="themeBtn" aria-label="Switch to light theme" title="Switch theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
+    <button class="btn" type="button" id="printBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+      <span class="label">Print</span>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <span class="kicker"><span class="red">&hearts;</span> Your data, dealt fairly <span>&spades;</span></span>
+      <h1>Privacy Policy</h1>
+      <p class="lede">This page explains what <strong data-config="appName">Cards Multiple Games</strong> collects, why it needs it,
+        who else sees it, and how you can see, change or delete it. We've tried to keep it short and in plain words.</p>
+      <div class="meta">
+        <span>Effective <b data-config="effectiveDate"></b></span>
+        <span>Last updated <b data-config="updatedDate"></b></span>
+        <span>Android app <code data-config="packageName"></code></span>
+      </div>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div class="pc back" style="--r:-24deg"><span>&#9824;</span></div>
+      <div class="pc red" style="--r:-8deg" data-c="A&#10;&hearts;"><span>&hearts;</span></div>
+      <div class="pc blk" style="--r:8deg" data-c="K&#10;&spades;"><span>&spades;</span></div>
+      <div class="pc red" style="--r:24deg" data-c="Q&#10;&diams;"><span>&diams;</span></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="summary" aria-label="Summary">
+      <div class="sum"><span class="suit blk">&spades;</span><b>No sign-up</b><p>You play without an account. We never ask for your name, email, phone number or contacts.</p></div>
+      <div class="sum"><span class="suit red">&hearts;</span><b>Virtual coins only</b><p>Coins and gems have no cash value and can't be withdrawn. There is no real-money gambling.</p></div>
+      <div class="sum"><span class="suit red">&diams;</span><b>Ads and stats</b><p>Google AdMob and Firebase receive device and usage data to show ads, fix crashes and improve the games.</p></div>
+      <div class="sum"><span class="suit blk">&clubs;</span><b>Never sold</b><p>We don't sell your personal information. Where the law requires it, you choose how ads use your data.</p></div>
+    </section>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol id="tocList"></ol>
+      </nav>
+
+      <article class="policy" id="policy">
+        <div class="toc-mobile no-print">
+          <label class="sr-only" for="tocSelect" style="position:absolute;left:-9999px">Jump to a section</label>
+          <select id="tocSelect"><option value="">Jump to a section…</option></select>
+        </div>
+
+        <section class="sec" id="who-we-are">
+          <h2><span class="s blk">&spades;</span>Who we are</h2>
+          <p><strong data-config="appName">Cards Multiple Games</strong> (the "App") is a collection of card games for Android:
+            Klondike Solitaire, Spider Solitaire, FreeCell, TriPeaks, Pyramid, Callbreak, Hearts, Spades, Texas Hold'em Poker,
+            Teen Patti and Blackjack. It is published by <strong data-config="developer"></strong> ("we", "us", "our").</p>
+          <p>This policy covers the App and the data it handles. It does not cover Google Play itself or other apps and websites,
+            which have their own policies.</p>
+          <div class="note"><span class="s red">&hearts;</span>
+            <div>All opponents at the tables are <strong>computer players</strong>. The App has no chat, no friend list and no
+              real-player matchmaking, so other players never see any information about you.</div>
+          </div>
+        </section>
+
+        <section class="sec" id="what-we-collect">
+          <h2><span class="s red">&hearts;</span>Information we collect</h2>
+          <p>The App asks only for Internet and network-state access. It never asks for, and cannot read:</p>
+          <ul class="tags no">
+            <li>Name</li><li>Email</li><li>Phone number</li><li>Contacts</li><li>Photos or files</li>
+            <li>Precise location</li><li>Camera</li><li>Microphone</li>
+          </ul>
+
+          <h3>Stored on our servers (Google Firebase)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Data</th><th>What it is</th></tr></thead>
+              <tbody>
+                <tr><td>Player ID</td><td>On first launch the App creates an anonymous Firebase Authentication account. It is a random ID that is not linked to your name or email.</td></tr>
+                <tr><td>Wallet</td><td>Your coin and gem balance and a history of wallet transactions: coins earned from wins, daily bonuses and rewarded ads, table entry fees, and items bought with coins or gems.</td></tr>
+                <tr><td>Game progress</td><td>Per game: statistics (games played, wins, streaks, best times and scores), daily-challenge results, themes you own and in-game settings.</td></tr>
+                <tr><td>Device record</td><td>A one-way SHA-256 hash of your device's Android ID, your device model (for example "Pixel 8") and the App version. We never store the raw Android ID. It lets us restore your coins and progress if you reinstall the App on the same device.</td></tr>
+                <tr><td>Purchases</td><td>The product bought, the Google Play order ID, a hash of the purchase token, purchase time, the country of purchase, what it granted and its status (for example completed or refunded). We never receive your card or payment details.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Collected by Google services inside the App</h3>
+          <ul>
+            <li><strong>Device and app information</strong>, such as device model, Android version, language, screen size, App version and an app instance ID.</li>
+            <li><strong>Advertising ID</strong>, Google's resettable advertising identifier, used by AdMob and, where allowed, by Firebase Analytics.</li>
+            <li><strong>Usage information</strong>, such as screens viewed, which game you open and for how long, game results, coins earned and spent, ads shown and rewarded ads completed, purchases, and whether you play in portrait or landscape.</li>
+            <li><strong>Crash reports</strong> from Firebase Crashlytics: the error, the state of the device at the time (such as free memory and orientation), the game and screen you were on, and your Player ID so we can link reports from the same install.</li>
+            <li><strong>IP address</strong>, seen by any server the App talks to. Google may use it to estimate your general region (country or city), for example to decide whether an ad-consent form is needed.</li>
+            <li><strong>Integrity signals</strong> from Firebase App Check and Google Play Integrity, which confirm requests come from a genuine copy of the App on a genuine device.</li>
+          </ul>
+
+          <h3>Kept only on your device</h3>
+          <p>Game saves for unfinished deals, your settings (sound, screen orientation, card back, winnable-deals option), a local copy of your progress and wallet, and downloaded game files stay in the App's private storage. They are deleted when you uninstall the App or clear its data.</p>
+        </section>
+
+        <section class="sec" id="how-we-use">
+          <h2><span class="s red">&diams;</span>How we use information</h2>
+          <ul>
+            <li>To run the games and keep your coins, gems, purchases and progress safe and in sync.</li>
+            <li>To restore your progress after you reinstall the App on the same device.</li>
+            <li>To verify and deliver in-app purchases (such as coin packs, gem packs and Remove Ads) and to handle refunds.</li>
+            <li>To show ads, including rewarded ads you choose to watch for coins or other in-game rewards.</li>
+            <li>To understand how the games are played, find and fix crashes and bugs, and balance the games.</li>
+            <li>To prevent fraud, cheating and abuse, such as fake purchases, tampered copies of the App or wallet manipulation.</li>
+            <li>To change game settings and the in-game economy without an App update (Firebase Remote Config), and to deliver game updates.</li>
+            <li>To meet legal duties, such as tax and accounting rules for purchases.</li>
+          </ul>
+          <h3>Legal bases (EEA, UK and Switzerland)</h3>
+          <p>Where the GDPR or a similar law applies, we rely on <strong>performance of a contract</strong> to provide the games, your wallet,
+            progress and purchases; <strong>legitimate interests</strong> for analytics, crash reporting, security and fraud prevention;
+            your <strong>consent</strong> for personalized ads and the device storage they need; and <strong>legal obligation</strong>
+            where the law requires us to keep records.</p>
+        </section>
+
+        <section class="sec" id="third-parties">
+          <h2><span class="s blk">&clubs;</span>Third-party services</h2>
+          <p>These Google services power parts of the App. Each handles data under its own terms and privacy policy:</p>
+          <div class="partners">
+            <div class="partner"><b>Google AdMob</b><span>Banner, interstitial, rewarded and app-open ads.</span>
+              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses ad data ↗</a></div>
+            <div class="partner"><b>User Messaging Platform</b><span>Shows the ad-consent form and stores your choice.</span>
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy ↗</a></div>
+            <div class="partner"><b>Firebase Authentication</b><span>Creates your anonymous Player ID.</span>
+              <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy ↗</a></div>
+            <div class="partner"><b>Cloud Functions &amp; Firestore</b><span>Store your wallet, progress, device record and purchase records.</span>
+              <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy ↗</a></div>
+            <div class="partner"><b>Analytics &amp; Crashlytics</b><span>Usage statistics and crash reports.</span>
+              <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy ↗</a></div>
+            <div class="partner"><b>Remote Config</b><span>Remote game settings and the game catalog.</span>
+              <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy ↗</a></div>
+            <div class="partner"><b>App Check &amp; Play Integrity</b><span>Protect our servers from fake or tampered apps.</span>
+              <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy ↗</a></div>
+            <div class="partner"><b>Google Play Billing</b><span>Processes in-app purchases and payments.</span>
+              <a href="https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=0&amp;ldt=privacynotice" target="_blank" rel="noopener">Google Payments notice ↗</a></div>
+          </div>
+        </section>
+
+        <section class="sec" id="ads-consent">
+          <h2><span class="s blk">&spades;</span>Ads and your choices</h2>
+          <p>The App is free and supported by ads. Ads may be <strong>personalized</strong> (based on your interests, using your advertising ID)
+            or <strong>non-personalized</strong> (based on context, such as the App itself and your approximate region).</p>
+          <ul>
+            <li><strong>First launch.</strong> In the EEA, the UK, Switzerland and other places that require it, Google's consent form appears
+              before any ad is requested. You can accept, refuse, or choose specific purposes.</li>
+            <li><strong>Change your mind at any time.</strong> Open the App's <strong>More</strong> tab and tap
+              <strong>Privacy &amp; ad choices</strong> (shown where consent applies).</li>
+            <li><strong>On any device.</strong> Reset or delete your advertising ID, or opt out of personalized ads, in your device's
+              <em>Settings → Google → Ads</em> (or <em>Settings → Privacy → Ads</em> on some devices).</li>
+            <li><strong>Fewer ads.</strong> The one-time <strong>Remove Ads</strong> purchase turns off banner, interstitial and app-open ads.
+              Rewarded ads stay available, and you only see them when you choose to.</li>
+          </ul>
+          <p class="muted">We don't sell your personal information for money. Under some US state laws, sharing data with ad partners for
+            personalized ads may count as a "sale" or "sharing"; you can opt out with the steps above.</p>
+        </section>
+
+        <section class="sec" id="purchases">
+          <h2><span class="s red">&hearts;</span>In-app purchases and virtual currency</h2>
+          <p>Purchases are made through Google Play. Google handles your payment details and never shares them with us.
+            Google Play sends us a purchase token and order details so our server can confirm the purchase and add the coins,
+            gems or Remove Ads to your Player ID. We store a hash of the token, not the token itself.</p>
+          <div class="note"><span class="s red">&diams;</span>
+            <div>Coins, gems and table chips are <strong>virtual items for entertainment only</strong>. They have no real-world value,
+              cannot be exchanged for money or prizes, and cannot be transferred. Poker, Teen Patti and Blackjack are played for virtual
+              chips only; winning at them does not mean you would win at real-money gambling.</div>
+          </div>
+        </section>
+
+        <section class="sec" id="sharing">
+          <h2><span class="s red">&diams;</span>When we share information</h2>
+          <p>Apart from the services listed in <a href="#third-parties">Third-party services</a>, we share information only:</p>
+          <ul>
+            <li>when the law, a court order or a valid request from a public authority requires it;</li>
+            <li>to protect the rights, safety or property of our players, ourselves or others, including to investigate fraud;</li>
+            <li>as part of a merger, acquisition or sale of assets, in which case this policy keeps applying to your data.</li>
+          </ul>
+        </section>
+
+        <section class="sec" id="retention">
+          <h2><span class="s blk">&clubs;</span>How long we keep data</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Data</th><th>Kept for</th></tr></thead>
+              <tbody>
+                <tr><td>Wallet balance, progress, device record</td><td>While you use the App, so your progress can be restored. You can ask us to delete it at any time.</td></tr>
+                <tr><td>Wallet transaction history</td><td>About 180 days, then deleted automatically.</td></tr>
+                <tr><td>Purchase records</td><td>As long as needed for refunds, fraud prevention and tax and accounting law, even after you ask us to delete your other data.</td></tr>
+                <tr><td>Analytics data</td><td>Up to 14 months, under Google's retention settings.</td></tr>
+                <tr><td>Crash reports</td><td>Up to 90 days, under Google's retention settings.</td></tr>
+                <tr><td>Data on your device</td><td>Until you uninstall the App or clear its data.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="sec" id="security">
+          <h2><span class="s blk">&spades;</span>Security</h2>
+          <p>Everything the App sends to our servers is encrypted in transit (HTTPS). The App never reads or writes our database directly:
+            only our server code can, and every request is checked against your anonymous sign-in and Firebase App Check. Downloaded game files
+            are checked against a SHA-256 checksum before they are used. We store hashes instead of raw device IDs and purchase tokens.</p>
+          <p>No system is perfectly secure, but we work to protect your information and to fix problems quickly.</p>
+        </section>
+
+        <section class="sec" id="transfers">
+          <h2><span class="s red">&hearts;</span>Where data is processed</h2>
+          <p>Our servers run on Google Cloud / Firebase in the United States (region <code data-config="serverRegion"></code>).
+            Google may also process data in other countries. When data leaves the EEA, the UK or Switzerland, Google relies on safeguards such as
+            the EU Standard Contractual Clauses and the EU–US Data Privacy Framework.</p>
+        </section>
+
+        <section class="sec" id="your-rights">
+          <h2><span class="s red">&diams;</span>Your rights and choices</h2>
+          <p>Depending on where you live, you may have the right to:</p>
+          <div class="rights">
+            <div class="right"><b>Access</b><span>See or get a copy of the data we hold about you.</span></div>
+            <div class="right"><b>Correct</b><span>Fix data that is wrong.</span></div>
+            <div class="right"><b>Delete</b><span>Have your data erased.</span></div>
+            <div class="right"><b>Restrict or object</b><span>Limit some processing, or withdraw consent.</span></div>
+            <div class="right"><b>Opt out</b><span>Of personalized ads, or the "sale" or "sharing" of data.</span></div>
+            <div class="right"><b>Complain</b><span>To your local data protection authority.</span></div>
+          </div>
+          <p>Withdrawing consent doesn't affect processing done before it. We will never treat you differently for using these rights.</p>
+
+          <h3 id="delete-data">Delete your data</h3>
+          <p>You play without a login, so we need a few details to find your data:</p>
+          <ol class="steps">
+            <li>Open the App's <strong>More</strong> tab and note your <strong>Player ID</strong> (for example <code>#A1B2C3</code>).</li>
+            <li>Email <a data-config-href="mailto" data-config="contactEmail" href="#"></a> with the subject <strong>"Delete my data"</strong>,
+              including your Player ID, your device model and roughly when you installed the App.</li>
+            <li>We delete your wallet, progress and device record within 30 days and confirm by email.</li>
+          </ol>
+          <p class="muted">Purchase records we must keep by law stay as described in <a href="#retention">How long we keep data</a>.
+            Deleting your data also deletes your coins, gems and progress, and it can't be undone. Uninstalling the App removes everything stored on your device.</p>
+          <div class="actions">
+            <a class="btn solid" data-config-href="mailto-delete" href="#">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Email a delete request</a>
+            <button class="btn" type="button" data-copy-email>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy email</button>
+          </div>
+        </section>
+
+        <section class="sec" id="children">
+          <h2><span class="s blk">&clubs;</span>Children</h2>
+          <p>The App is not directed to children under 13 (or the minimum age of digital consent in your country), and we don't knowingly collect
+            personal information from them. Some games simulate casino-style play with virtual chips, which makes the App unsuitable for young children.
+            If you believe a child has given us personal information, contact us and we will delete it.</p>
+        </section>
+
+        <section class="sec" id="changes">
+          <h2><span class="s blk">&spades;</span>Changes to this policy</h2>
+          <p>We may update this policy, for example when we add games, features or services. We will change the "Last updated" date at the top
+            and, for significant changes, tell you in the App. If you keep using the App after an update, the updated policy applies.</p>
+        </section>
+
+        <section class="sec" id="contact">
+          <h2><span class="s red">&hearts;</span>Contact us</h2>
+          <p>Questions about this policy or your data? Contact <strong data-config="developer"></strong> at
+            <a data-config-href="mailto" data-config="contactEmail" href="#"></a>.</p>
+          <div class="actions">
+            <a class="btn solid" data-config-href="mailto" href="#">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send us an email</a>
+            <button class="btn" type="button" data-copy-email>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy email</button>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="suits" aria-hidden="true"><span class="blk">&spades;</span><span class="red">&hearts;</span><span class="red">&diams;</span><span class="blk">&clubs;</span></div>
+  © <span id="year"></span> <span data-config="developer"></span> · <span data-config="appName"></span>. All rights reserved.
+</footer>
+
+<a class="btn solid to-top no-print" href="#top" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ---------- Edit these values ---------- */
+  const CONFIG = {
+    appName: "Cards Multiple Games",
+    developer: "TejasLab",
+    contactEmail: "support@example.com", // TODO: replace with the real support email before publishing
+    packageName: "com.tejaslab.cardsmultiplegames",
+    serverRegion: "us-central1",
+    effectiveDate: "2026-12-13",
+    updatedDate: "2026-12-13",
+  };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* ---------- Fill config values ---------- */
+  const fmtDate = (iso) => {
+    const d = new Date(iso + "T00:00:00");
+    return isNaN(d) ? iso : d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+  };
+  $$("[data-config]").forEach((el) => {
+    const key = el.dataset.config;
+    const v = CONFIG[key];
+    if (v == null) return;
+    el.textContent = /Date$/.test(key) ? fmtDate(v) : v;
+  });
+  $$("[data-config-href]").forEach((el) => {
+    const kind = el.dataset.configHref;
+    const subject = kind === "mailto-delete" ? "Delete my data" : CONFIG.appName + " privacy question";
+    const body = kind === "mailto-delete"
+      ? "Player ID: \nDevice model: \nApprox. install date: \n"
+      : "";
+    el.href = "mailto:" + CONFIG.contactEmail + "?subject=" + encodeURIComponent(subject) + (body ? "&body=" + encodeURIComponent(body) : "");
+  });
+  $("#year").textContent = new Date().getFullYear();
+
+  /* ---------- Theme (felt / paper), remembered ---------- */
+  const root = document.documentElement;
+  const themeBtn = $("#themeBtn");
+  const store = {
+    get() { try { return localStorage.getItem("cmg-policy-theme"); } catch { return null; } },
+    set(v) { try { localStorage.setItem("cmg-policy-theme", v); } catch { /* storage blocked */ } },
+  };
+  const applyTheme = (t) => {
+    if (t === "paper") root.dataset.theme = "paper"; else delete root.dataset.theme;
+    themeBtn.setAttribute("aria-label", t === "paper" ? "Switch to dark theme" : "Switch to light theme");
+    $('meta[name="theme-color"]').content = t === "paper" ? "#F7F1E1" : "#0E3B2C";
+  };
+  const initial = store.get() === "paper" ? "paper" : "felt";
+  applyTheme(initial);
+  themeBtn.addEventListener("click", () => {
+    const next = root.dataset.theme === "paper" ? "felt" : "paper";
+    applyTheme(next); store.set(next);
+  });
+
+  /* ---------- Contents (built from section headings) ---------- */
+  const sections = $$(".sec");
+  const tocList = $("#tocList");
+  const tocSelect = $("#tocSelect");
+  const links = new Map();
+  sections.forEach((sec) => {
+    const h2 = $("h2", sec).cloneNode(true);
+    $$(".s", h2).forEach((n) => n.remove());
+    const title = h2.textContent.trim();
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + sec.id; a.textContent = title;
+    li.appendChild(a); tocList.appendChild(li);
+    links.set(sec.id, a);
+    const opt = document.createElement("option");
+    opt.value = sec.id; opt.textContent = title;
+    tocSelect.appendChild(opt);
+  });
+  tocSelect.addEventListener("change", () => {
+    if (!tocSelect.value) return;
+    document.getElementById(tocSelect.value).scrollIntoView();
+    history.replaceState(null, "", "#" + tocSelect.value);
+    tocSelect.value = "";
+  });
+
+  /* ---------- Scroll spy, progress bar, back-to-top ---------- */
+  const progress = $("#progress");
+  const toTop = $("#toTop");
+  let current = null;
+  const setCurrent = (id) => {
+    if (id === current) return;
+    if (current && links.get(current)) links.get(current).classList.remove("on");
+    current = id;
+    const a = links.get(id);
+    if (a) {
+      a.classList.add("on");
+      const toc = a.closest(".toc");
+      if (toc && toc.offsetParent) {
+        const r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+        if (r.top < t.top || r.bottom > t.bottom) a.scrollIntoView({ block: "nearest" });
+      }
+    }
+  };
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = (max > 0 ? Math.min(100, (scrollY / max) * 100) : 0) + "%";
+      toTop.classList.toggle("show", scrollY > 700);
+      const line = innerHeight * 0.3;
+      let id = sections[0].id;
+      for (const s of sections) { if (s.getBoundingClientRect().top <= line) id = s.id; else break; }
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) id = sections[sections.length - 1].id;
+      setCurrent(id);
+    });
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------- Copy email ---------- */
+  const toast = $("#toast");
+  let toastTimer;
+  const showToast = (msg) => {
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+  };
+  const copyText = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch { ok = false; }
+      ta.remove(); return ok;
+    }
+  };
+  $$("[data-copy-email]").forEach((b) => b.addEventListener("click", async () => {
+    showToast((await copyText(CONFIG.contactEmail)) ? "Email copied: " + CONFIG.contactEmail : "Couldn't copy. The email is " + CONFIG.contactEmail);
+  }));
+
+  /* ---------- Print ---------- */
+  $("#printBtn").addEventListener("click", () => print());
+})();
+</script>
+</body>
+</html>
